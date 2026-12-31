@@ -1,4 +1,4 @@
-name: Build Signed PlayStore AAB
+name: Build Signed APK & PlayStore AAB
 
 on:
   push:
@@ -66,12 +66,10 @@ jobs:
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's/<uses-permission android:name="android.permission.INTERNET" \/>/<uses-permission android:name="android.permission.INTERNET" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" \/>/' $MANIFEST
 
-          # ডিফল্ট লোগো সরিয়ে কালো স্ক্রিন সেট করা
           find android/app/src/main/res -name "splash.png" -delete
           mkdir -p android/app/src/main/res/drawable
           printf '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://android.com">\n    <solid android:color="#000000"/>\n</shape>\n' > android/app/src/main/res/drawable/black_screen.xml
 
-          # Android 12+ সিস্টেম লঞ্চ স্ক্রিন থেকেও রোবট লোগো সরিয়ে সম্পূর্ণ কালো রাখা
           mkdir -p android/app/src/main/res/values
           cat << 'EOF' > android/app/src/main/res/values/styles.xml
           <?xml version="1.0" encoding="utf-8"?>
@@ -102,22 +100,23 @@ jobs:
 
           npx cap sync android
 
-      - name: Generate Release Keystore & Build Signed AAB
+      - name: Generate Release Keystore & Build Both AAB and APK
         run: |
           keytool -genkey -v -keystore android/app/ngp-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias ngpkey -storepass ngp123456 -keypass ngp123456 -dname "CN=NGP Studio, OU=App, O=NGP, L=Dhaka, S=Dhaka, C=BD"
 
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease \
+          ./gradlew bundleRelease assembleRelease \
             -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/android/app/ngp-release.jks \
             -Pandroid.injected.signing.store.password=ngp123456 \
             -Pandroid.injected.signing.key.alias=ngpkey \
             -Pandroid.injected.signing.key.password=ngp123456
 
-      - name: Upload Signed AAB & Keystore
+      - name: Upload Signed AAB, APK & Keystore
         uses: actions/upload-artifact@v4
         with:
-          name: NGP-PhotoCard-PlayStore-AAB
+          name: NGP-PhotoCard-Release-Files
           path: |
             android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/apk/release/app-release.apk
             android/app/ngp-release.jks
