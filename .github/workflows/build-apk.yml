@@ -68,8 +68,8 @@ jobs:
 
           find android/app/src/main/res -name "splash.png" -delete
           mkdir -p android/app/src/main/res/drawable
-          NS="http://android.com"
-          printf '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="%s">\n    <solid android:color="#000000"/>\n</shape>\n' "$NS" > android/app/src/main/res/drawable/black_screen.xml
+          NS=$(grep -o 'xmlns:android="[^"]*"' $MANIFEST | head -n 1)
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<shape %s>\n    <solid android:color="#000000"/>\n</shape>\n' "$NS" > android/app/src/main/res/drawable/black_screen.xml
 
           mkdir -p android/app/src/main/res/values
           cat << 'EOF' > android/app/src/main/res/values/styles.xml
