@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NGP Studio - PhotoCard Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+SansBengali:wght@400;600;700&family=NotoSerifBengali:wght@400;600;700&family=Tiro+Bangla&family=Galada&family=Mina:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #002b80;
+      --navy-mid: #0044cc;
+      --blue-bright: #0066ff;
+      --border-blue: #60a5fa;
+      --text-navy: #002266;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+      color: var(--text-navy);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* TOP HEADER BAR */
+    .top-bar {
+      background: #ffffff;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #cbd5e1;
+      flex-shrink: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-right: 1.5px solid #94a3b8;
+      padding-right: 6px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: conic-gradient(#0284c7 0deg 120deg, #0369a1 120deg 240deg, #38bdf8 240deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,0.3);
+    }
+    .brand-icon::after {
+      content: '';
+      width: 9px;
+      height: 9px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    .brand-text h1 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #002b80;
+      line-height: 1.1;
+    }
+    .brand-text p {
+      font-size: 9px;
+      color: #334155;
+      line-height: 1.1;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-top {
+      border: none;
+      border-radius: 7px;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+      transition: transform 0.1s;
+    }
+    .btn-top:active { transform: scale(0.95); }
+
+    .btn-reset {
+      background: linear-gradient(180deg, #0055dd, #002b80);
+      flex-direction: column;
+      padding: 4px 7px;
+      font-size: 8.5px;
+      gap: 1px;
+    }
+
+    .btn-default {
+      background: linear-gradient(180deg, #9333ea, #6b21a8);
+      padding: 4px 7px;
+      font-size: 9.5px;
+      line-height: 1.1;
+      text-align: left;
+    }
+
+    .btn-export {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+
+    /* PREVIEW STAGE */
+    .preview-stage {
+      background: #1e2126;
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-bottom: 2px solid #003399;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #card-wrapper {
+      position: relative;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      overflow: hidden;
+      transform-origin: center center;
+    }
+
+    #photocard-dom {
+      width: 1080px;
+      height: 1080px;
+      background: #ffffff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform-origin: top left;
+    }
+
+    /* SECTIONS INSIDE PHOTOCARD */
+    .pc-section {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .sec-bg-color, .sec-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .sec-bg-img {
+      object-fit: cover;
+      display: none;
+    }
+
+    #sec-topic {
+      height: 560px;
+      background-color: #e2e8f0;
+      z-index: 1;
+    }
+    #el-topic-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+      display: none;
+    }
+    #el-logo-img {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      width: 150px;
+      height: auto;
+      object-fit: contain;
+      z-index: 15;
+      transform-origin: center center;
+      display: none;
+    }
+
+    /* STICKY DATE BADGE PINNED EXACTLY ON THE BORDER BETWEEN SECTION 1 & 2 */
+    #el-date {
+      position: absolute;
+      left: 50%;
+      top: 560px;
+      transform: translate(-50%, -50%);
+      background-color: #dc2626;
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 700;
+      padding: 8px 28px;
+      border-radius: 50px;
+      z-index: 99;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+      transform-origin: center center;
+    }
+
+    /* Section 2: Title */
+    #sec-title {
+      height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 40px 20px 40px;
+      z-index: 5;
+    }
+    #el-headline {
+      color: #0f172a;
+      font-size: 56px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.28;
+      width: 100%;
+      word-wrap: break-word;
+      z-index: 10;
+      position: relative;
+      transform-origin: center center;
+    }
+
+    /* Section 3: Social Links */
+    #sec-social {
+      height: 90px;
+      border-top: 2px solid #cbd5e1;
+      border-bottom: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 5;
+    }
+    .social-item {
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e293b;
+      position: relative;
+      z-index: 10;
+      transform-origin: center center;
+      white-space: nowrap;
+    }
+
+    /* Section 4: Banner */
+    #sec-banner {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+    #el-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 10;
+      transform-origin: center center;
+      display: none;
+    }
+    #banner-placeholder {
+      font-size: 28px;
+      font-weight: 700;
+      color: #475569;
+      z-index: 6;
+    }
+
+    /* TAB NAVIGATION */
+    .tab-nav {
+      background: linear-gradient(180deg, #0055dd 0%, #002b80 100%);
+      display: flex;
+      align-items: stretch;
+      padding: 4px 3px 0 3px;
+      gap: 2px;
+      flex-shrink: 0;
+      z-index: 40;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 2px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.15;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      position: relative;
+      text-align: left;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #002b80;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.15);
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 6px solid #ffffff;
+      z-index: 45;
+    }
+
+    .undo-redo-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 3px 3px 3px;
+    }
+
+    .btn-ur {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #93c5fd;
+      background: linear-gradient(180deg, #0055dd 0%, #003399 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.22);
+      transition: transform 0.1s;
+    }
+    .btn-ur:active { transform: scale(0.92); }
+
+    /* CONTROLS BODY */
+    .controls-body {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px 8px 24px 8px;
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 85%, #0044cc 100%);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .blue-pill-bar {
+      background: linear-gradient(180deg, #0055dd 0%, #003399 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 5px rgba(0,51,153,0.25);
+      cursor: pointer;
+      border: none;
+      width: 100%;
+    }
+
+    .green-pill-bar {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #002244;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 5px rgba(22,163,74,0.25);
+      border: 1px solid #4ade80;
+      cursor: pointer;
+    }
+
+    .ui-card {
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 7px 9px;
+      box-shadow: 0 2px 4px rgba(0,51,153,0.06);
+    }
+
+    .input-row-box {
+      background: #ffffff;
+      border: 1.5px solid #60a5fa;
+      border-radius: 10px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .input-row-box input[type="text"] {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: #0f172a;
+      font-weight: 600;
+      background: transparent;
+    }
+
+    .date-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .date-display-box {
+      flex: 1.3;
+      background: #ffffff;
+      border: 1.5px solid #60a5fa;
+      border-radius: 10px;
+      padding: 6px 7px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #003399;
+    }
+    .date-display-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 11px;
+      font-weight: 700;
+      color: #003399;
+      background: transparent;
+    }
+
+    .logo-upload-btn {
+      flex: 0.9;
+      background: linear-gradient(180deg, #0055dd 0%, #003399 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .social-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 5px;
+    }
+
+    .social-mini-input {
+      background: #f8fafc;
+      border: 1.5px solid #93c5fd;
+      border-radius: 8px;
+      padding: 4px 5px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .social-mini-input input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* COMPACT SECTION RESIZE CARD (CLEAR BUTTON FITS CLEANLY WITHOUT OVERLAP) */
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+    }
+    .fmt-btn {
+      background: #ffffff;
+      border: 1.5px solid #60a5fa;
+      color: #003399;
+      border-radius: 7px;
+      padding: 5px 1px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .fmt-btn.active {
+      background: #0044cc;
+      color: #ffffff;
+      border-color: #002b80;
+    }
+
+    .custom-ratio-box {
+      display: none;
+      gap: 5px;
+      margin-top: 5px;
+      align-items: center;
+      justify-content: center;
+    }
+    .custom-ratio-box input {
+      width: 70px;
+      padding: 3px 5px;
+      border: 1.5px solid #60a5fa;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .sec-resize-card {
+      background: #ffffff;
+      border: 1.5px solid #60a5fa;
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .sec-top-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .sec-icon-box {
+      width: 28px;
+      height: 28px;
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0044cc;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .sec-mid-cols {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr;
+      gap: 5px;
+      border-right: 1px solid #cbd5e1;
+      padding-right: 6px;
+    }
+
+    .sec-title-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #002266;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .mini-ctrl-line {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .num-pill {
+      width: 44px;
+      padding: 1px 2px;
+      border: 1.5px solid #60a5fa;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #002b80;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .color-pill {
+      width: 30px;
+      height: 18px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-clear-mini {
+      background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+      border: 1.5px solid #64748b;
+      color: #002266;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sec-bot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 4px;
+      gap: 3px;
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+
+    .btn-sel-img {
+      background: #dbeafe;
+      border: 1px solid #3b82f6;
+      color: #003399;
+      border-radius: 5px;
+      padding: 2px 5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* FONT CARDS */
+    .font-card {
+      background: #ffffff;
+      border: 1.5px solid #60a5fa;
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .font-card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      min-width: 24px;
+      accent-color: #0055dd;
+      height: 4px;
+      cursor: pointer;
+    }
+
+    .style-toggles {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .tgl-biu {
+      width: 22px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid #94a3b8;
+      background: #cbd5e1;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .tgl-biu.active {
+      background: #0044cc;
+      border-color: #002b80;
+    }
+
+    .padding-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      margin-top: 3px;
+    }
+    .pad-item {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .pad-item input {
+      width: 30px;
+      padding: 1px;
+      border: 1px solid #60a5fa;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* TAB 4: MOVE CARDS */
+    .move-card {
+      background: #ffffff;
+      border: 1.5px solid #60a5fa;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 5px rgba(0,51,153,0.08);
+    }
+    .move-icon {
+      font-size: 20px;
+      color: #0044cc;
+      width: 26px;
+      text-align: center;
+    }
+    .move-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #002266;
+      width: 62px;
+    }
+    .move-val-box {
+      width: 48px;
+      padding: 3px;
+      border: 1.5px solid #60a5fa;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #002b80;
+    }
+
+    /* GLOSSY BLUE & WHITE POPUPS */
+    .glossy-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 20, 60, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 9000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .glossy-modal {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      border: 2px solid #3b82f6;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(0, 43, 128, 0.45), inset 0 1px 0 #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: popScale 0.18s ease-out;
+    }
+
+    @keyframes popScale {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .glossy-header {
+      background: linear-gradient(180deg, #0066ff 0%, #003399 100%);
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1.5px solid #93c5fd;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    .glossy-close {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.5);
+      color: #ffffff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .glossy-list {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .glossy-opt-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
+      border: 1.5px solid #60a5fa;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #002b80;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,51,153,0.08);
+    }
+    .glossy-opt-btn.selected {
+      background: linear-gradient(180deg, #0055dd 0%, #002b80 100%);
+      color: #ffffff;
+      border-color: #002266;
+    }
+
+    /* CROPPER STAGE INSIDE GLOSSY MODAL */
+    .crop-stage-wrap {
+      background: #0f172a;
+      width: 100%;
+      height: 270px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #crop-canvas {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    .crop-presets {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      padding: 8px 10px;
+      background: #dbeafe;
+      border-top: 1px solid #93c5fd;
+    }
+
+    .crop-preset-btn {
+      background: #ffffff;
+      border: 1.5px solid #3b82f6;
+      color: #002b80;
+      border-radius: 7px;
+      padding: 5px 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .crop-preset-btn.active {
+      background: #0044cc;
+      color: #ffffff;
+    }
+
+    .crop-actions {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: #ffffff;
+    }
+
+    .btn-crop-cancel {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-crop-apply {
+      flex: 1.5;
+      padding: 8px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(180deg, #0066ff 0%, #003399 100%);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(0,51,153,0.3);
+      cursor: pointer;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #0044cc, #002266);
+      border: 1.5px solid #93c5fd;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 9999;
+      display: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER BAR -->
+  <header class="top-bar">
+    <div class="brand-box">
+      <div class="brand-icon"></div>
+      <div class="brand-text">
+        <h1>NGP Studio</h1>
+        <p>PhotoCard Maker</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-top btn-reset" onclick="resetToDefault()">
+        <span style="font-size:13px;">↻</span>
+        <span>Reset</span>
+      </button>
+      <button class="btn-top btn-default" onclick="saveAsDefaultDesign()">
+        <span style="font-size:14px;">☑</span>
+        <span>Set Default<br>Design</span>
+      </button>
+      <button class="btn-top btn-export" onclick="exportPhotoCard()">
+        <span>⬇</span>
+        <span>Export</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- DARK PREVIEW VIEWPORT -->
+  <section class="preview-stage" id="preview-stage">
+    <div id="card-wrapper">
+      <div id="photocard-dom">
+        <!-- 1. Topic Image Section -->
+        <div class="pc-section" id="sec-topic">
+          <div class="sec-bg-color" id="bg-col-topic" style="background-color:#e2e8f0; opacity:1;"></div>
+          <img class="sec-bg-img" id="bg-img-topic" alt="">
+          <img id="el-topic-img" alt="">
+          <img id="el-logo-img" alt="">
+        </div>
+
+        <!-- STICKY DATE BADGE PINNED ON THE BORDER BETWEEN SECTION 1 & 2 -->
+        <div id="el-date">৩১ ডিসেম্বর ২০২৬</div>
+
+        <!-- 2. Title Section -->
+        <div class="pc-section" id="sec-title">
+          <div class="sec-bg-color" id="bg-col-title" style="background-color:#ffffff; opacity:1;"></div>
+          <img class="sec-bg-img" id="bg-img-title" alt="">
+          <div id="el-headline">আজকের প্রধান সংবাদ শিরোনাম এখানে সুন্দরভাবে প্রদর্শিত হবে</div>
+        </div>
+
+        <!-- 3. Social Link Section -->
+        <div class="pc-section" id="sec-social">
+          <div class="sec-bg-color" id="bg-col-social" style="background-color:#f8fafc; opacity:1;"></div>
+          <img class="sec-bg-img" id="bg-img-social" alt="">
+          <div class="social-item" id="el-soc-left">🌐 ngpnews.com</div>
+          <div class="social-item" id="el-soc-mid">বিস্তারিত কমেন্টে</div>
+          <div class="social-item" id="el-soc-right">📘 /ngpnews</div>
+        </div>
+
+        <!-- 4. Advertising Banner Section -->
+        <div class="pc-section" id="sec-banner">
+          <div class="sec-bg-color" id="bg-col-banner" style="background-color:#e0f2fe; opacity:1;"></div>
+          <img class="sec-bg-img" id="bg-img-banner" alt="">
+          <div id="banner-placeholder">📢 বিজ্ঞাপনের জন্য যোগাযোগ করুন: ০১৭০০-০০০০০০</div>
+          <img id="el-banner-img" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLUE NAVIGATION TABS -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab(0, this)">
+      <span>🖼️</span><span>Photo &<br>Text</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab(1, this)">
+      <span>📐</span><span>Format &<br>Section Resize</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab(2, this)">
+      <span>Aa</span><span>Font &<br>Font Size</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab(3, this)">
+      <span>✥</span><span>Move, Zoom<br>& Move</span>
+    </button>
+    <div class="undo-redo-group">
+      <button class="btn-ur" onclick="undoAction()" title="Undo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 14L4 9l5-5"/>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/>
+        </svg>
+      </button>
+      <button class="btn-ur" onclick="redoAction()" title="Redo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 14l5-5-5-5"/>
+          <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- CONTROLS CONTAINER -->
+  <main class="controls-body">
+
+    <!-- TAB 1: PHOTO & TEXT -->
+    <div class="tab-panel active" id="panel-0">
+      <label class="blue-pill-bar">
+        <span>🖼️ Upload Topic Image ⌄</span>
+        <input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'el-topic-img')">
+      </label>
+
+      <div class="input-row-box">
+        <span>✏️</span>
+        <input type="text" id="inp-headline" placeholder="Enter News Headline..." oninput="liveUpdateText('el-headline', this.value)" onchange="recordState()">
+      </div>
+
+      <div class="date-logo-row">
+        <div class="date-display-box">
+          <span>📅 Date (Auto):</span>
+          <input type="text" id="inp-date" oninput="liveUpdateText('el-date', this.value)" onchange="recordState()">
+        </div>
+        <label class="logo-upload-btn">
+          <span>⬆️ Upload Logo ⌄</span>
+          <input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'el-logo-img')">
+        </label>
+      </div>
+
+      <div class="ui-card" style="padding:6px 8px;">
+        <div class="blue-pill-bar" style="padding:5px; font-size:12.5px;">
+          <span>👥 Social Section</span>
+        </div>
+        <div class="social-grid-3">
+          <div class="social-mini-input">
+            <span>☰</span>
+            <input type="text" id="inp-soc-left" placeholder="Left Side Text..." oninput="liveUpdateText('el-soc-left', this.value)" onchange="recordState()">
+          </div>
+          <div class="social-mini-input">
+            <span>☰</span>
+            <input type="text" id="inp-soc-mid" placeholder="Middle Text..." oninput="liveUpdateText('el-soc-mid', this.value)" onchange="recordState()">
+          </div>
+          <div class="social-mini-input">
+            <span>☰</span>
+            <input type="text" id="inp-soc-right" placeholder="Right Side Text..." oninput="liveUpdateText('el-soc-right', this.value)" onchange="recordState()">
+          </div>
+        </div>
+      </div>
+
+      <label class="blue-pill-bar">
+        <span>📚 Upload Advertising Banner ⌄</span>
+        <input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'el-banner-img')">
+      </label>
+    </div>
+
+    <!-- TAB 2: FORMAT & SECTION RESIZE -->
+    <div class="tab-panel" id="panel-1">
+      <div class="blue-pill-bar" style="padding:5px; font-size:13px;">
+        <span>🖼️ Format Selection ⌄</span>
+      </div>
+      <div class="format-grid">
+        <button class="fmt-btn active" onclick="setFormat(1080, 1080, this)">1:1</button>
+        <button class="fmt-btn" onclick="setFormat(1080, 1350, this)">4:5</button>
+        <button class="fmt-btn" onclick="setFormat(1080, 810, this)">4:3</button>
+        <button class="fmt-btn" onclick="setFormat(1920, 1080, this)">16:9</button>
+        <button class="fmt-btn" onclick="setFormat(1080, 1920, this)">9:16</button>
+        <button class="fmt-btn" onclick="toggleCustomFormat(this)">⚙ Custom</button>
+      </div>
+      <div class="custom-ratio-box" id="custom-ratio-box">
+        <input type="number" id="cust-w" value="1080" placeholder="Width">
+        <span>×</span>
+        <input type="number" id="cust-h" value="1080" placeholder="Height">
+        <button class="btn-sel-img" onclick="applyCustomFormat()">Apply</button>
+      </div>
+
+      <div class="blue-pill-bar" style="padding:5px; font-size:13px;">
+        <span>⚙️ Section Resize Settings ⌄</span>
+      </div>
+
+      <!-- 1. Topic Image Section (Left Icon Removed) -->
+      <div class="sec-resize-card">
+        <div class="sec-top-row">
+          <div class="sec-mid-cols">
+            <div>
+              <div class="sec-title-lbl">Topic Image Section</div>
+              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-topic" value="560" oninput="updateSectionHeight('topic', this.value)" onchange="recordState()"></div>
+            </div>
+            <div>
+              <div class="mini-ctrl-line">BG Color: <input type="color" class="color-pill" id="c-topic" value="#e2e8f0" oninput="updateSectionColor('topic', this.value)" onchange="recordState()"></div>
+              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-topic" oninput="updateSectionOpacity('topic', this.value)" onchange="recordState()"> <span id="opv-topic">100%</span></div>
+            </div>
+          </div>
+          <button class="btn-clear-mini" onclick="clearSection('topic')">Clear</button>
+        </div>
+        <div class="sec-bot-row">
+          <span>🖼️ BG Image:</span>
+          <label class="btn-sel-img">Select Image<input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'bg-img-topic')"></label>
+          <span>Opacity:</span>
+          <input type="range" min="0" max="100" value="100" id="iop-topic" style="max-width:65px;" oninput="updateSecImgOpacity('topic', this.value)" onchange="recordState()">
+          <span id="iopv-topic">100%</span>
+        </div>
+      </div>
+
+      <!-- 2. Title Section (Left Icon Removed) -->
+      <div class="sec-resize-card">
+        <div class="sec-top-row">
+          <div class="sec-mid-cols">
+            <div>
+              <div class="sec-title-lbl">Title Section</div>
+              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-title" value="330" oninput="updateSectionHeight('title', this.value)" onchange="recordState()"></div>
+            </div>
+            <div>
+              <div class="mini-ctrl-line">BG Color: <input type="color" class="color-pill" id="c-title" value="#ffffff" oninput="updateSectionColor('title', this.value)" onchange="recordState()"></div>
+              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-title" oninput="updateSectionOpacity('title', this.value)" onchange="recordState()"> <span id="opv-title">100%</span></div>
+            </div>
+          </div>
+          <button class="btn-clear-mini" onclick="clearSection('title')">Clear</button>
+        </div>
+        <div class="sec-bot-row">
+          <span>🖼️ BG Image:</span>
+          <label class="btn-sel-img">Select Image<input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'bg-img-title')"></label>
+          <span>Opacity:</span>
+          <input type="range" min="0" max="100" value="100" id="iop-title" style="max-width:65px;" oninput="updateSecImgOpacity('title', this.value)" onchange="recordState()">
+          <span id="iopv-title">100%</span>
+        </div>
+      </div>
+
+      <!-- 3. Social Link Section (Left Icon Removed) -->
+      <div class="sec-resize-card">
+        <div class="sec-top-row">
+          <div class="sec-mid-cols">
+            <div>
+              <div class="sec-title-lbl">Social Link Section</div>
+              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-social" value="90" oninput="updateSectionHeight('social', this.value)" onchange="recordState()"></div>
+            </div>
+            <div>
+              <div class="mini-ctrl-line">BG Color: <input type="color" class="color-pill" id="c-social" value="#f8fafc" oninput="updateSectionColor('social', this.value)" onchange="recordState()"></div>
+              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-social" oninput="updateSectionOpacity('social', this.value)" onchange="recordState()"> <span id="opv-social">100%</span></div>
+            </div>
+          </div>
+          <button class="btn-clear-mini" onclick="clearSection('social')">Clear</button>
+        </div>
+        <div class="sec-bot-row">
+          <span>🖼️ BG Image:</span>
+          <label class="btn-sel-img">Select Image<input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'bg-img-social')"></label>
+          <span>Opacity:</span>
+          <input type="range" min="0" max="100" value="100" id="iop-social" style="max-width:65px;" oninput="updateSecImgOpacity('social', this.value)" onchange="recordState()">
+          <span id="iopv-social">100%</span>
+        </div>
+      </div>
+
+      <!-- 4. Advertising Banner Section (Left Icon Removed) -->
+      <div class="sec-resize-card">
+        <div class="sec-top-row">
+          <div class="sec-mid-cols">
+            <div>
+              <div class="sec-title-lbl">Advertising Banner</div>
+              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-banner" value="100" oninput="updateSectionHeight('banner', this.value)" onchange="recordState()"></div>
+            </div>
+            <div>
+              <div class="mini-ctrl-line">BG Color: <input type="color" class="color-pill" id="c-banner" value="#e0f2fe" oninput="updateSectionColor('banner', this.value)" onchange="recordState()"></div>
+              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-banner" oninput="updateSectionOpacity('banner', this.value)" onchange="recordState()"> <span id="opv-banner">100%</span></div>
+            </div>
+          </div>
+          <button class="btn-clear-mini" onclick="clearSection('banner')">Clear</button>
+        </div>
+        <div class="sec-bot-row">
+          <span>🖼️ BG Image:</span>
+          <label class="btn-sel-img">Select Image<input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'bg-img-banner')"></label>
+          <span>Opacity:</span>
+          <input type="range" min="0" max="100" value="100" id="iop-banner" style="max-width:65px;" oninput="updateSecImgOpacity('banner', this.value)" onchange="recordState()">
+          <span id="iopv-banner">100%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: FONT & FONT SIZE -->
+    <div class="tab-panel" id="panel-2">
+      <div class="green-pill-bar" onclick="openGlossySelect('font')">
+        <span id="lbl-selected-font">Select Font for Entire PhotoCard (Hind Siliguri) ⌄</span>
+      </div>
+
+      <!-- Headline Font -->
+      <div class="font-card">
+        <div class="sec-icon-box">T</div>
+        <div class="font-card-body">
+          <div class="sec-title-lbl">Title Section Font:</div>
+          <div class="slider-line">
+            <span>Text Size:</span>
+            <input type="range" min="1" max="120" value="56" id="fs-r-headline" oninput="syncFontSize('headline', this.value)">
+            <input type="number" class="num-pill" min="1" max="120" value="56" id="fs-n-headline" oninput="syncFontSize('headline', this.value)" onchange="recordState()">
+            <span>PX</span>
+          </div>
+          <div class="slider-line">
+            <span>Text Color:</span>
+            <input type="color" class="color-pill" id="fc-headline" value="#0f172a" oninput="setTextColor('el-headline', this.value)" onchange="recordState()">
+            <div class="style-toggles">
+              <button class="tgl-biu active" id="b-headline" onclick="toggleBIU('headline','bold',this)">B</button>
+              <button class="tgl-biu" id="i-headline" onclick="toggleBIU('headline','italic',this)">I</button>
+              <button class="tgl-biu" id="u-headline" onclick="toggleBIU('headline','underline',this)">U</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Left Font -->
+      <div class="font-card">
+        <div class="sec-icon-box">🔗</div>
+        <div class="font-card-body">
+          <div class="sec-title-lbl">Social Link Left Section Font:</div>
+          <div class="slider-line">
+            <span>Text Size:</span>
+            <input type="range" min="1" max="100" value="28" id="fs-r-soc-left" oninput="syncFontSize('soc-left', this.value)">
+            <input type="number" class="num-pill" min="1" max="100" value="28" id="fs-n-soc-left" oninput="syncFontSize('soc-left', this.value)" onchange="recordState()">
+            <span>PX</span>
+          </div>
+          <div class="slider-line">
+            <span>Text Color:</span>
+            <input type="color" class="color-pill" id="fc-soc-left" value="#1e293b" oninput="setTextColor('el-soc-left', this.value)" onchange="recordState()">
+            <div class="style-toggles">
+              <button class="tgl-biu active" id="b-soc-left" onclick="toggleBIU('soc-left','bold',this)">B</button>
+              <button class="tgl-biu" id="i-soc-left" onclick="toggleBIU('soc-left','italic',this)">I</button>
+              <button class="tgl-biu" id="u-soc-left" onclick="toggleBIU('soc-left','underline',this)">U</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Middle Font -->
+      <div class="font-card">
+        <div class="sec-icon-box">🔗</div>
+        <div class="font-card-body">
+          <div class="sec-title-lbl">Social Link Middle Section Font:</div>
+          <div class="slider-line">
+            <span>Text Size:</span>
+            <input type="range" min="1" max="100" value="28" id="fs-r-soc-mid" oninput="syncFontSize('soc-mid', this.value)">
+            <input type="number" class="num-pill" min="1" max="100" value="28" id="fs-n-soc-mid" oninput="syncFontSize('soc-mid', this.value)" onchange="recordState()">
+            <span>PX</span>
+          </div>
+          <div class="slider-line">
+            <span>Text Color:</span>
+            <input type="color" class="color-pill" id="fc-soc-mid" value="#1e293b" oninput="setTextColor('el-soc-mid', this.value)" onchange="recordState()">
+            <div class="style-toggles">
+              <button class="tgl-biu active" id="b-soc-mid" onclick="toggleBIU('soc-mid','bold',this)">B</button>
+              <button class="tgl-biu" id="i-soc-mid" onclick="toggleBIU('soc-mid','italic',this)">I</button>
+              <button class="tgl-biu" id="u-soc-mid" onclick="toggleBIU('soc-mid','underline',this)">U</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Right Font -->
+      <div class="font-card">
+        <div class="sec-icon-box">🔗</div>
+        <div class="font-card-body">
+          <div class="sec-title-lbl">Social Link Right Section Font:</div>
+          <div class="slider-line">
+            <span>Text Size:</span>
+            <input type="range" min="1" max="100" value="28" id="fs-r-soc-right" oninput="syncFontSize('soc-right', this.value)">
+            <input type="number" class="num-pill" min="1" max="100" value="28" id="fs-n-soc-right" oninput="syncFontSize('soc-right', this.value)" onchange="recordState()">
+            <span>PX</span>
+          </div>
+          <div class="slider-line">
+            <span>Text Color:</span>
+            <input type="color" class="color-pill" id="fc-soc-right" value="#1e293b" oninput="setTextColor('el-soc-right', this.value)" onchange="recordState()">
+            <div class="style-toggles">
+              <button class="tgl-biu active" id="b-soc-right" onclick="toggleBIU('soc-right','bold',this)">B</button>
+              <button class="tgl-biu" id="i-soc-right" onclick="toggleBIU('soc-right','italic',this)">I</button>
+              <button class="tgl-biu" id="u-soc-right" onclick="toggleBIU('soc-right','underline',this)">U</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Date Section Font & Padding -->
+      <div class="font-card" style="flex-direction:column; align-items:stretch;">
+        <div style="display:flex; align-items:center; gap:7px;">
+          <div class="sec-icon-box">📅</div>
+          <div class="font-card-body">
+            <div class="sec-title-lbl">Date Section Font:</div>
+            <div class="slider-line">
+              <span>Text Size:</span>
+              <input type="range" min="1" max="100" value="32" id="fs-r-date" oninput="syncFontSize('date', this.value)">
+              <input type="number" class="num-pill" min="1" max="100" value="32" id="fs-n-date" oninput="syncFontSize('date', this.value)" onchange="recordState()">
+              <span>PX</span>
+            </div>
+            <div class="slider-line">
+              <span>Text Color:</span>
+              <input type="color" class="color-pill" id="fc-date" value="#ffffff" oninput="setTextColor('el-date', this.value)" onchange="recordState()">
+              <div class="style-toggles">
+                <button class="tgl-biu active" id="b-date" onclick="toggleBIU('date','bold',this)">B</button>
+                <button class="tgl-biu" id="i-date" onclick="toggleBIU('date','italic',this)">I</button>
+                <button class="tgl-biu" id="u-date" onclick="toggleBIU('date','underline',this)">U</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-top:1px dashed #cbd5e1; padding-top:5px; margin-top:3px;">
+          <div class="sec-title-lbl">Date Text Padding & Background Color:</div>
+          <div class="padding-grid">
+            <div class="pad-item">Top: <input type="number" id="pad-t" value="8" oninput="updateDatePadding()" onchange="recordState()">PX</div>
+            <div class="pad-item">Right: <input type="number" id="pad-r" value="28" oninput="updateDatePadding()" onchange="recordState()">PX</div>
+            <div class="pad-item">Bottom: <input type="number" id="pad-b" value="8" oninput="updateDatePadding()" onchange="recordState()">PX</div>
+            <div class="pad-item">Left: <input type="number" id="pad-l" value="28" oninput="updateDatePadding()" onchange="recordState()">PX</div>
+          </div>
+          <div class="slider-line" style="margin-top:5px;">
+            <span>Text Background Color:</span>
+            <input type="color" class="color-pill" id="date-bg-col" value="#dc2626" oninput="document.getElementById('el-date').style.backgroundColor=this.value" onchange="recordState()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: MOVE, ZOOM & MOVE (8 TOPICS) -->
+    <div class="tab-panel" id="panel-3">
+      <div class="green-pill-bar" onclick="openGlossySelect('topic')">
+        <span id="lbl-selected-topic">1. Topic Image (টপিক ছবি) ⌄</span>
+      </div>
+
+      <div class="move-card">
+        <div class="move-icon">↔️</div>
+        <div class="move-label">Move X:</div>
+        <input type="range" min="-500" max="500" value="0" id="mv-r-x" oninput="updateTransform('x', this.value)">
+        <input type="number" class="move-val-box" value="0" id="mv-n-x" oninput="updateTransform('x', this.value)" onchange="recordState()">
+        <span style="font-weight:700;">px</span>
+      </div>
+
+      <div class="move-card">
+        <div class="move-icon">↕️</div>
+        <div class="move-label">Move Y:</div>
+        <input type="range" min="-500" max="500" value="0" id="mv-r-y" oninput="updateTransform('y', this.value)">
+        <input type="number" class="move-val-box" value="0" id="mv-n-y" oninput="updateTransform('y', this.value)" onchange="recordState()">
+        <span style="font-weight:700;">px</span>
+      </div>
+
+      <div class="move-card">
+        <div class="move-icon">⤢</div>
+        <div class="move-label">Scale:</div>
+        <input type="range" min="10" max="300" value="100" id="mv-r-s" oninput="updateTransform('s', this.value)">
+        <input type="number" class="move-val-box" value="100" id="mv-n-s" oninput="updateTransform('s', this.value)" onchange="recordState()">
+        <span style="font-weight:700;">%</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- GLOSSY BLUE & WHITE DROPDOWN POPUP -->
+  <div class="glossy-overlay" id="glossy-select-overlay" onclick="if(event.target===this) closeGlossySelect()">
+    <div class="glossy-modal">
+      <div class="glossy-header">
+        <span id="glossy-select-title">Select Option</span>
+        <button class="glossy-close" onclick="closeGlossySelect()">✕</button>
+      </div>
+      <div class="glossy-list" id="glossy-select-list"></div>
+    </div>
+  </div>
+
+  <!-- GLOSSY BLUE & WHITE IMAGE CROPPER POPUP -->
+  <div class="glossy-overlay" id="glossy-crop-overlay">
+    <div class="glossy-modal">
+      <div class="glossy-header">
+        <span>✂️ Crop Image (ড্র্যাগ করে ক্রপ করুন)</span>
+        <button class="glossy-close" onclick="closeCropperModal()">✕</button>
+      </div>
+      <div class="crop-stage-wrap" id="crop-stage-wrap">
+        <canvas id="crop-canvas"></canvas>
+      </div>
+      <div class="crop-presets">
+        <button class="crop-preset-btn active" onclick="setCropRatio(0, this)">Free</button>
+        <button class="crop-preset-btn" onclick="setCropRatio(1, this)">1:1</button>
+        <button class="crop-preset-btn" onclick="setCropRatio(16/9, this)">16:9</button>
+        <button class="crop-preset-btn" onclick="setCropRatio(4/3, this)">4:3</button>
+        <button class="crop-preset-btn" onclick="setCropRatio(4/5, this)">4:5</button>
+        <button class="crop-preset-btn" onclick="setCropRatio(9/16, this)">9:16</button>
+      </div>
+      <div class="crop-actions">
+        <button class="btn-crop-cancel" onclick="closeCropperModal()">বাতিল করুন</button>
+        <button class="btn-crop-apply" onclick="applyCroppedImage()">✓ ক্রপ সম্পন্ন করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script>
+    // ==========================================
+    // 1. AUTOMATIC BENGALI DATE GENERATOR
+    // ==========================================
+    function getAutoBengaliDate() {
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      const bnMonths = [
+        'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+        'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
+      ];
+      const now = new Date();
+      const day = String(now.getDate()).split('').map(d => bnDigits[d]).join('');
+      const month = bnMonths[now.getMonth()];
+      const year = String(now.getFullYear()).split('').map(d => bnDigits[d]).join('');
+      return `${day} ${month} ${year}`;
+    }
+
+    // ==========================================
+    // 2. STATE, TRANSFORMS & STICKY DATE LOGIC
+    // ==========================================
+    let cardWidth = 1080;
+    let cardHeight = 1080;
+    let selectedFont = "'Hind Siliguri', sans-serif";
+    let selectedTopicTarget = "el-topic-img";
+
+    const fontOptions = [
+      { label: "Hind Siliguri (ডিফল্ট)", val: "'Hind Siliguri', sans-serif" },
+      { label: "Noto Sans Bengali (আধুনিক)", val: "'Noto Sans Bengali', sans-serif" },
+      { label: "Noto Serif Bengali (সংবাদপত্র)", val: "'Noto Serif Bengali', serif" },
+      { label: "Tiro Bangla (ক্লাসিক)", val: "'Tiro Bangla', serif" },
+      { label: "Galada (স্টাইলিশ)", val: "'Galada', cursive" },
+      { label: "Mina (বোল্ড)", val: "'Mina', sans-serif" }
+    ];
+
+    const topicOptions = [
+      { label: "1. Topic Image (টপিক ছবি)", val: "el-topic-img" },
+      { label: "2. News Headline (সংবাদ শিরোনাম)", val: "el-headline" },
+      { label: "3. Date Badge (তারিখ)", val: "el-date" },
+      { label: "4. Channel Logo (লোগো)", val: "el-logo-img" },
+      { label: "5. Social Left Text (বামের লেখা)", val: "el-soc-left" },
+      { label: "6. Social Middle Text (মাঝের লেখা)", val: "el-soc-mid" },
+      { label: "7. Social Right Text (ডানের লেখা)", val: "el-soc-right" },
+      { label: "8. Advertising Banner (বিজ্ঞাপন ব্যানার)", val: "el-banner-img" }
+    ];
+
+    const defaultTransforms = {
+      'el-topic-img': { x: 0, y: 0, s: 100 },
+      'el-headline':  { x: 0, y: 0, s: 100 },
+      'el-date':      { x: 0, y: 0, s: 100 },
+      'el-logo-img':  { x: 0, y: 0, s: 100 },
+      'el-soc-left':  { x: 0, y: 0, s: 100 },
+      'el-soc-mid':   { x: 0, y: 0, s: 100 },
+      'el-soc-right': { x: 0, y: 0, s: 100 },
+      'el-banner-img':{ x: 0, y: 0, s: 100 }
+    };
+
+    let transforms = JSON.parse(JSON.stringify(defaultTransforms));
+    let historyStack = [];
+    let historyIndex = -1;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    function syncStickyDatePosition() {
+      const topicH = Number(document.getElementById('h-topic').value) || 0;
+      const dEl = document.getElementById('el-date');
+      const tr = transforms['el-date'];
+      dEl.style.top = topicH + 'px';
+      dEl.style.left = '50%';
+      dEl.style.transform = `translate(calc(-50% + ${tr.x}px), calc(-50% + ${tr.y}px)) scale(${tr.s / 100})`;
+    }
+
+    // ==========================================
+    // 3. RESPONSIVE PREVIEW STAGE SCALING
+    // ==========================================
+    function fitPreviewCard() {
+      const stage = document.getElementById('preview-stage');
+      const wrapper = document.getElementById('card-wrapper');
+      const dom = document.getElementById('photocard-dom');
+
+      dom.style.width = cardWidth + 'px';
+      dom.style.height = cardHeight + 'px';
+
+      const maxW = window.innerWidth - 14;
+      const maxH = Math.min(window.innerHeight * 0.38, 310);
+
+      const scale = Math.min(maxW / cardWidth, maxH / cardHeight);
+      const scaledW = Math.round(cardWidth * scale);
+      const scaledH = Math.round(cardHeight * scale);
+
+      wrapper.style.width = scaledW + 'px';
+      wrapper.style.height = scaledH + 'px';
+      dom.style.transform = `scale(${scale})`;
+      stage.style.height = (scaledH + 12) + 'px';
+    }
+
+    window.addEventListener('resize', fitPreviewCard);
+
+    // ==========================================
+    // 4. TAB NAVIGATION & GLOSSY DROPDOWN POPUP
+    // ==========================================
+    function switchTab(idx, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + idx).classList.add('active');
+    }
+
+    function openGlossySelect(mode) {
+      const overlay = document.getElementById('glossy-select-overlay');
+      const title = document.getElementById('glossy-select-title');
+      const list = document.getElementById('glossy-select-list');
+      list.innerHTML = '';
+
+      if (mode === 'font') {
+        title.innerText = '🔤 Select Font for PhotoCard';
+        fontOptions.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'glossy-opt-btn' + (selectedFont === opt.val ? ' selected' : '');
+          btn.innerHTML = `<span style="font-family:${opt.val}">${opt.label}</span><span>${selectedFont === opt.val ? '✓' : ''}</span>`;
+          btn.onclick = () => {
+            selectedFont = opt.val;
+            document.getElementById('lbl-selected-font').innerText = opt.label + ' ⌄';
+            changeGlobalFont(opt.val);
+            recordState();
+            closeGlossySelect();
+          };
+          list.appendChild(btn);
+        });
+      } else {
+        title.innerText = '🎯 Select Topic (8 Topics)';
+        topicOptions.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'glossy-opt-btn' + (selectedTopicTarget === opt.val ? ' selected' : '');
+          btn.innerHTML = `<span>${opt.label}</span><span>${selectedTopicTarget === opt.val ? '✓' : ''}</span>`;
+          btn.onclick = () => {
+            selectedTopicTarget = opt.val;
+            document.getElementById('lbl-selected-topic').innerText = opt.label + ' ⌄';
+            loadTargetTransform();
+            closeGlossySelect();
+          };
+          list.appendChild(btn);
+        });
+      }
+      overlay.style.display = 'flex';
+    }
+
+    function closeGlossySelect() {
+      document.getElementById('glossy-select-overlay').style.display = 'none';
+    }
+
+    // ==========================================
+    // 5. GLOSSY FUNCTIONAL IMAGE CROPPER
+    // ==========================================
+    let cropTargetId = null;
+    let cropSourceImg = new Image();
+    let cropCanvas = document.getElementById('crop-canvas');
+    let cropCtx = cropCanvas.getContext('2d');
+    let cropRect = { x: 20, y: 20, w: 200, h: 200 };
+    let cropAspect = 0;
+    let dragMode = null;
+    let dragStart = { x: 0, y: 0 };
+    let startRect = { x: 0, y: 0, w: 0, h: 0 };
+
+    function openCropperModal(input, targetId) {
+      const file = input.files[0];
+      if (!file) return;
+      cropTargetId = targetId;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        cropSourceImg = new Image();
+        cropSourceImg.onload = function() {
+          document.getElementById('glossy-crop-overlay').style.display = 'flex';
+          initCropCanvas();
+        };
+        cropSourceImg.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    function closeCropperModal() {
+      document.getElementById('glossy-crop-overlay').style.display = 'none';
+    }
+
+    function initCropCanvas() {
+      const wrap = document.getElementById('crop-stage-wrap');
+      const maxW = wrap.clientWidth - 20;
+      const maxH = wrap.clientHeight - 20;
+      const ratio = Math.min(maxW / cropSourceImg.width, maxH / cropSourceImg.height);
+      cropCanvas.width = Math.round(cropSourceImg.width * ratio);
+      cropCanvas.height = Math.round(cropSourceImg.height * ratio);
+
+      cropAspect = 0;
+      document.querySelectorAll('.crop-preset-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      cropRect = {
+        x: Math.round(cropCanvas.width * 0.1),
+        y: Math.round(cropCanvas.height * 0.1),
+        w: Math.round(cropCanvas.width * 0.8),
+        h: Math.round(cropCanvas.height * 0.8)
+      };
+      drawCropUI();
+    }
+
+    function setCropRatio(ratio, btn) {
+      document.querySelectorAll('.crop-preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      cropAspect = ratio;
+      if (ratio > 0) {
+        let nw = cropCanvas.width * 0.8;
+        let nh = nw / ratio;
+        if (nh > cropCanvas.height * 0.85) {
+          nh = cropCanvas.height * 0.85;
+          nw = nh * ratio;
+        }
+        cropRect = {
+          x: (cropCanvas.width - nw) / 2,
+          y: (cropCanvas.height - nh) / 2,
+          w: nw,
+          h: nh
+        };
+      }
+      drawCropUI();
+    }
+
+    function drawCropUI() {
+      cropCtx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+      cropCtx.drawImage(cropSourceImg, 0, 0, cropCanvas.width, cropCanvas.height);
+
+      cropCtx.fillStyle = 'rgba(0, 15, 45, 0.58)';
+      cropCtx.fillRect(0, 0, cropCanvas.width, cropRect.y);
+      cropCtx.fillRect(0, cropRect.y + cropRect.h, cropCanvas.width, cropCanvas.height - (cropRect.y + cropRect.h));
+      cropCtx.fillRect(0, cropRect.y, cropRect.x, cropRect.h);
+      cropCtx.fillRect(cropRect.x + cropRect.w, cropRect.y, cropCanvas.width - (cropRect.x + cropRect.w), cropRect.h);
+
+      cropCtx.strokeStyle = '#ffffff';
+      cropCtx.lineWidth = 2.5;
+      cropCtx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+
+      cropCtx.strokeStyle = 'rgba(255,255,255,0.35)';
+      cropCtx.lineWidth = 1;
+      cropCtx.beginPath();
+      cropCtx.moveTo(cropRect.x + cropRect.w / 3, cropRect.y);
+      cropCtx.lineTo(cropRect.x + cropRect.w / 3, cropRect.y + cropRect.h);
+      cropCtx.moveTo(cropRect.x + (cropRect.w * 2) / 3, cropRect.y);
+      cropCtx.lineTo(cropRect.x + (cropRect.w * 2) / 3, cropRect.y + cropRect.h);
+      cropCtx.moveTo(cropRect.x, cropRect.y + cropRect.h / 3);
+      cropCtx.lineTo(cropRect.x + cropRect.w, cropRect.y + cropRect.h / 3);
+      cropCtx.moveTo(cropRect.x, cropRect.y + (cropRect.h * 2) / 3);
+      cropCtx.lineTo(cropRect.x + cropRect.w, cropRect.y + (cropRect.h * 2) / 3);
+      cropCtx.stroke();
+
+      cropCtx.fillStyle = '#0066ff';
+      cropCtx.strokeStyle = '#ffffff';
+      cropCtx.lineWidth = 2;
+      cropCtx.beginPath();
+      cropCtx.arc(cropRect.x + cropRect.w, cropRect.y + cropRect.h, 11, 0, Math.PI * 2);
+      cropCtx.fill();
+      cropCtx.stroke();
+    }
+
+    function getPointerPos(e) {
+      const rect = cropCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (cropCanvas.width / rect.width),
+        y: (clientY - rect.top) * (cropCanvas.height / rect.height)
+      };
+    }
+
+    function onCropDown(e) {
+      const p = getPointerPos(e);
+      const hx = cropRect.x + cropRect.w;
+      const hy = cropRect.y + cropRect.h;
+      if (Math.hypot(p.x - hx, p.y - hy) <= 24) {
+        dragMode = 'resize';
+      } else if (p.x >= cropRect.x && p.x <= hx && p.y >= cropRect.y && p.y <= hy) {
+        dragMode = 'move';
+      } else {
+        dragMode = null;
+      }
+      dragStart = p;
+      startRect = { ...cropRect };
+    }
+
+    function onCropMove(e) {
+      if (!dragMode) return;
+      e.preventDefault();
+      const p = getPointerPos(e);
+      const dx = p.x - dragStart.x;
+      const dy = p.y - dragStart.y;
+
+      if (dragMode === 'move') {
+        cropRect.x = Math.max(0, Math.min(cropCanvas.width - startRect.w, startRect.x + dx));
+        cropRect.y = Math.max(0, Math.min(cropCanvas.height - startRect.h, startRect.y + dy));
+      } else if (dragMode === 'resize') {
+        let nw = Math.max(30, Math.min(cropCanvas.width - startRect.x, startRect.w + dx));
+        let nh = cropAspect > 0 ? nw / cropAspect : Math.max(30, Math.min(cropCanvas.height - startRect.y, startRect.h + dy));
+        if (startRect.y + nh > cropCanvas.height) {
+          nh = cropCanvas.height - startRect.y;
+          if (cropAspect > 0) nw = nh * cropAspect;
+        }
+        cropRect.w = nw;
+        cropRect.h = nh;
+      }
+      drawCropUI();
+    }
+
+    function onCropUp() { dragMode = null; }
+
+    cropCanvas.addEventListener('mousedown', onCropDown);
+    window.addEventListener('mousemove', onCropMove);
+    window.addEventListener('mouseup', onCropUp);
+    cropCanvas.addEventListener('touchstart', onCropDown, { passive: false });
+    window.addEventListener('touchmove', onCropMove, { passive: false });
+    window.addEventListener('touchend', onCropUp);
+
+    function applyCroppedImage() {
+      const scaleX = cropSourceImg.width / cropCanvas.width;
+      const scaleY = cropSourceImg.height / cropCanvas.height;
+
+      const out = document.createElement('canvas');
+      out.width = Math.round(cropRect.w * scaleX);
+      out.height = Math.round(cropRect.h * scaleY);
+      const octx = out.getContext('2d');
+      octx.drawImage(
+        cropSourceImg,
+        cropRect.x * scaleX, cropRect.y * scaleY, out.width, out.height,
+        0, 0, out.width, out.height
+      );
+
+      const targetEl = document.getElementById(cropTargetId);
+      targetEl.src = out.toDataURL('image/png');
+      targetEl.style.display = 'block';
+
+      if (cropTargetId === 'el-banner-img') {
+        document.getElementById('banner-placeholder').style.display = 'none';
+      }
+
+      closeCropperModal();
+      recordState();
+      showToast('✅ ছবি ক্রপ করে সেট করা হয়েছে');
+    }
+
+    // ==========================================
+    // 6. TEXT & SECTION RESIZE HANDLERS
+    // ==========================================
+    function liveUpdateText(elId, val) {
+      document.getElementById(elId).innerText = val;
+    }
+
+    function setFormat(w, h, btn) {
+      document.querySelectorAll('.fmt-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('custom-ratio-box').style.display = 'none';
+
+      const oldH = cardHeight;
+      cardWidth = w;
+      cardHeight = h;
+
+      const secs = ['topic', 'title', 'social', 'banner'];
+      const ratio = h / oldH;
+      secs.forEach(s => {
+        const inp = document.getElementById('h-' + s);
+        const newH = Math.max(20, Math.round(Number(inp.value) * ratio));
+        inp.value = newH;
+        document.getElementById('sec-' + s).style.height = newH + 'px';
+      });
+
+      syncStickyDatePosition();
+      fitPreviewCard();
+      recordState();
+    }
+
+    function toggleCustomFormat(btn) {
+      document.querySelectorAll('.fmt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('custom-ratio-box');
+      box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function applyCustomFormat() {
+      const w = Math.max(200, Math.min(3000, Number(document.getElementById('cust-w').value) || 1080));
+      const h = Math.max(200, Math.min(3000, Number(document.getElementById('cust-h').value) || 1080));
+      cardWidth = w;
+      cardHeight = h;
+      syncStickyDatePosition();
+      fitPreviewCard();
+      recordState();
+      showToast(`📐 কাস্টম সাইজ ${w}×${h}px সেট হয়েছে`);
+    }
+
+    function updateSectionHeight(sec, val) {
+      const px = Math.max(0, Number(val) || 0);
+      document.getElementById('sec-' + sec).style.height = px + 'px';
+      if (sec === 'topic') {
+        syncStickyDatePosition();
+      }
+    }
+
+    function updateSectionColor(sec, hex) {
+      document.getElementById('bg-col-' + sec).style.backgroundColor = hex;
+    }
+
+    function updateSectionOpacity(sec, val) {
+      document.getElementById('bg-col-' + sec).style.opacity = val / 100;
+      document.getElementById('opv-' + sec).innerText = val + '%';
+    }
+
+    function updateSecImgOpacity(sec, val) {
+      document.getElementById('bg-img-' + sec).style.opacity = val / 100;
+      document.getElementById('iopv-' + sec).innerText = val + '%';
+    }
+
+    function clearSection(sec) {
+      const defColors = { topic: '#e2e8f0', title: '#ffffff', social: '#f8fafc', banner: '#e0f2fe' };
+      document.getElementById('c-' + sec).value = defColors[sec];
+      updateSectionColor(sec, defColors[sec]);
+      document.getElementById('op-' + sec).value = 100;
+      updateSectionOpacity(sec, 100);
+      const img = document.getElementById('bg-img-' + sec);
+      img.src = '';
+      img.style.display = 'none';
+      recordState();
+      showToast('🧹 সেকশন ব্যাকগ্রাউন্ড ক্লিয়ার হয়েছে');
+    }
+
+    // ==========================================
+    // 7. FONT, STYLE & MOVE CONTROLS
+    // ==========================================
+    function changeGlobalFont(fontFamily) {
+      const targets = ['el-headline', 'el-date', 'el-soc-left', 'el-soc-mid', 'el-soc-right', 'banner-placeholder'];
+      targets.forEach(id => {
+        document.getElementById(id).style.fontFamily = fontFamily;
+      });
+    }
+
+    function syncFontSize(key, val) {
+      const num = Math.max(1, Math.min(200, Number(val) || 1));
+      document.getElementById('fs-r-' + key).value = num;
+      document.getElementById('fs-n-' + key).value = num;
+      document.getElementById('el-' + key).style.fontSize = num + 'px';
+    }
+
+    function setTextColor(elId, hex) {
+      document.getElementById(elId).style.color = hex;
+    }
+
+    function toggleBIU(key, type, btn) {
+      btn.classList.toggle('active');
+      const el = document.getElementById('el-' + key);
+      const isAct = btn.classList.contains('active');
+      if (type === 'bold') el.style.fontWeight = isAct ? '700' : '400';
+      if (type === 'italic') el.style.fontStyle = isAct ? 'italic' : 'normal';
+      if (type === 'underline') el.style.textDecoration = isAct ? 'underline' : 'none';
+      recordState();
+    }
+
+    function updateDatePadding() {
+      const t = document.getElementById('pad-t').value || 0;
+      const r = document.getElementById('pad-r').value || 0;
+      const b = document.getElementById('pad-b').value || 0;
+      const l = document.getElementById('pad-l').value || 0;
+      document.getElementById('el-date').style.padding = `${t}px ${r}px ${b}px ${l}px`;
+    }
+
+    function applyElementTransform(id) {
+      if (id === 'el-date') {
+        syncStickyDatePosition();
+        return;
+      }
+      const tr = transforms[id];
+      const el = document.getElementById(id);
+      if (el && tr) {
+        el.style.transform = `translate(${tr.x}px, ${tr.y}px) scale(${tr.s / 100})`;
+      }
+    }
+
+    function loadTargetTransform() {
+      const tr = transforms[selectedTopicTarget];
+      document.getElementById('mv-r-x').value = tr.x;
+      document.getElementById('mv-n-x').value = tr.x;
+      document.getElementById('mv-r-y').value = tr.y;
+      document.getElementById('mv-n-y').value = tr.y;
+      document.getElementById('mv-r-s').value = tr.s;
+      document.getElementById('mv-n-s').value = tr.s;
+    }
+
+    function updateTransform(axis, val) {
+      const num = Number(val) || 0;
+      transforms[selectedTopicTarget][axis] = num;
+      document.getElementById('mv-r-' + axis).value = num;
+      document.getElementById('mv-n-' + axis).value = num;
+      applyElementTransform(selectedTopicTarget);
+    }
+
+    // ==========================================
+    // 8. HISTORY (UNDO/REDO) & DEFAULT DESIGN
+    // ==========================================
+    function captureState() {
+      return {
+        cardWidth,
+        cardHeight,
+        selectedFont,
+        headline: document.getElementById('inp-headline').value,
+        socLeft: document.getElementById('inp-soc-left').value,
+        socMid: document.getElementById('inp-soc-mid').value,
+        socRight: document.getElementById('inp-soc-right').value,
+        logoSrc: document.getElementById('el-logo-img').src,
+        logoDisp: document.getElementById('el-logo-img').style.display,
+        bannerSrc: document.getElementById('el-banner-img').src,
+        bannerDisp: document.getElementById('el-banner-img').style.display,
+        dateBg: document.getElementById('date-bg-col').value,
+        pad: [
+          document.getElementById('pad-t').value,
+          document.getElementById('pad-r').value,
+          document.getElementById('pad-b').value,
+          document.getElementById('pad-l').value
+        ],
+        sections: ['topic', 'title', 'social', 'banner'].reduce((acc, s) => {
+          acc[s] = {
+            h: document.getElementById('h-' + s).value,
+            c: document.getElementById('c-' + s).value,
+            op: document.getElementById('op-' + s).value,
+            img: document.getElementById('bg-img-' + s).src,
+            imgDisp: document.getElementById('bg-img-' + s).style.display,
+            iop: document.getElementById('iop-' + s).value
+          };
+          return acc;
+        }, {}),
+        fonts: ['headline', 'soc-left', 'soc-mid', 'soc-right', 'date'].reduce((acc, k) => {
+          acc[k] = {
+            size: document.getElementById('fs-n-' + k).value,
+            color: document.getElementById('fc-' + k).value,
+            b: document.getElementById('b-' + k).classList.contains('active'),
+            i: document.getElementById('i-' + k).classList.contains('active'),
+            u: document.getElementById('u-' + k).classList.contains('active')
+          };
+          return acc;
+        }, {}),
+        transforms: JSON.parse(JSON.stringify(transforms))
+      };
+    }
+
+    function applyState(st) {
+      if (!st) return;
+      cardWidth = st.cardWidth || 1080;
+      cardHeight = st.cardHeight || 1080;
+
+      if (st.headline !== undefined) {
+        document.getElementById('inp-headline').value = st.headline;
+        liveUpdateText('el-headline', st.headline || 'আজকের প্রধান সংবাদ শিরোনাম এখানে সুন্দরভাবে প্রদর্শিত হবে');
+      }
+      if (st.socLeft !== undefined) {
+        document.getElementById('inp-soc-left').value = st.socLeft;
+        liveUpdateText('el-soc-left', st.socLeft || '🌐 ngpnews.com');
+      }
+      if (st.socMid !== undefined) {
+        document.getElementById('inp-soc-mid').value = st.socMid;
+        liveUpdateText('el-soc-mid', st.socMid || 'বিস্তারিত কমেন্টে');
+      }
+      if (st.socRight !== undefined) {
+        document.getElementById('inp-soc-right').value = st.socRight;
+        liveUpdateText('el-soc-right', st.socRight || '📘 /ngpnews');
+      }
+
+      if (st.logoSrc && st.logoDisp === 'block') {
+        const l = document.getElementById('el-logo-img');
+        l.src = st.logoSrc;
+        l.style.display = 'block';
+      }
+      if (st.bannerSrc && st.bannerDisp === 'block') {
+        const b = document.getElementById('el-banner-img');
+        b.src = st.bannerSrc;
+        b.style.display = 'block';
+        document.getElementById('banner-placeholder').style.display = 'none';
+      }
+
+      if (st.selectedFont) {
+        selectedFont = st.selectedFont;
+        changeGlobalFont(selectedFont);
+        const found = fontOptions.find(f => f.val === selectedFont);
+        if (found) document.getElementById('lbl-selected-font').innerText = found.label + ' ⌄';
+      }
+
+      if (st.dateBg) {
+        document.getElementById('date-bg-col').value = st.dateBg;
+        document.getElementById('el-date').style.backgroundColor = st.dateBg;
+      }
+
+      if (st.pad) {
+        ['pad-t', 'pad-r', 'pad-b', 'pad-l'].forEach((id, i) => {
+          document.getElementById(id).value = st.pad[i];
+        });
+        updateDatePadding();
+      }
+
+      if (st.sections) {
+        ['topic', 'title', 'social', 'banner'].forEach(s => {
+          const d = st.sections[s];
+          if (!d) return;
+          document.getElementById('h-' + s).value = d.h;
+          updateSectionHeight(s, d.h);
+          document.getElementById('c-' + s).value = d.c;
+          updateSectionColor(s, d.c);
+          document.getElementById('op-' + s).value = d.op;
+          updateSectionOpacity(s, d.op);
+          const bgImg = document.getElementById('bg-img-' + s);
+          if (d.img && d.imgDisp === 'block') {
+            bgImg.src = d.img;
+            bgImg.style.display = 'block';
+          } else {
+            bgImg.style.display = 'none';
+          }
+          document.getElementById('iop-' + s).value = d.iop;
+          updateSecImgOpacity(s, d.iop);
+        });
+      }
+
+      if (st.fonts) {
+        ['headline', 'soc-left', 'soc-mid', 'soc-right', 'date'].forEach(k => {
+          const f = st.fonts[k];
+          if (!f) return;
+          syncFontSize(k, f.size);
+          document.getElementById('fc-' + k).value = f.color;
+          setTextColor('el-' + k, f.color);
+          const el = document.getElementById('el-' + k);
+          document.getElementById('b-' + k).classList.toggle('active', f.b);
+          el.style.fontWeight = f.b ? '700' : '400';
+          document.getElementById('i-' + k).classList.toggle('active', f.i);
+          el.style.fontStyle = f.i ? 'italic' : 'normal';
+          document.getElementById('u-' + k).classList.toggle('active', f.u);
+          el.style.textDecoration = f.u ? 'underline' : 'none';
+        });
+      }
+
+      if (st.transforms) {
+        transforms = JSON.parse(JSON.stringify(st.transforms));
+        Object.keys(transforms).forEach(applyElementTransform);
+        loadTargetTransform();
+      }
+
+      syncStickyDatePosition();
+      fitPreviewCard();
+    }
+
+    function recordState() {
+      const snap = captureState();
+      historyStack = historyStack.slice(0, historyIndex + 1);
+      historyStack.push(snap);
+      if (historyStack.length > 30) historyStack.shift();
+      historyIndex = historyStack.length - 1;
+    }
+
+    function undoAction() {
+      if (historyIndex > 0) {
+        historyIndex--;
+        applyState(historyStack[historyIndex]);
+        showToast('↩ Undo সম্পন্ন');
+      } else {
+        showToast('আর পেছনে যাওয়ার ধাপ নেই');
+      }
+    }
+
+    function redoAction() {
+      if (historyIndex < historyStack.length - 1) {
+        historyIndex++;
+        applyState(historyStack[historyIndex]);
+        showToast('↪ Redo সম্পন্ন');
+      } else {
+        showToast('আর সামনে যাওয়ার ধাপ নেই');
+      }
+    }
+
+    function saveAsDefaultDesign() {
+      try {
+        const snap = captureState();
+        localStorage.setItem('ngp_default_design_v3', JSON.stringify(snap));
+        showToast('⭐ বর্তমান ডিজাইনটি ডিফল্ট হিসেবে সেভ হয়েছে!');
+      } catch (e) {
+        showToast('⚠️ ছবি বড় হওয়ায় সেভ হতে সমস্যা হয়েছে');
+      }
+    }
+
+    function resetToDefault() {
+      localStorage.removeItem('ngp_default_design_v3');
+      location.reload();
+    }
+
+    // ==========================================
+    // 9. HIGH-RES EXPORT (DATE BADGE ALWAYS ON TOP)
+    // ==========================================
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      const lines = [];
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          lines.push(line.trim());
+          line = words[n] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      lines.push(line.trim());
+      const startY = y - ((lines.length - 1) * lineHeight) / 2;
+      lines.forEach((l, idx) => {
+        ctx.fillText(l, x, startY + idx * lineHeight);
+      });
+    }
+
+    async function exportPhotoCard() {
+      try {
+        showToast('⏳ ফটোকার্ড তৈরি হচ্ছে...');
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = cardWidth;
+        outCanvas.height = cardHeight;
+        const ctx = outCanvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cardWidth, cardHeight);
+
+        const sections = ['topic', 'title', 'social', 'banner'];
+        let curY = 0;
+
+        for (const sec of sections) {
+          const secH = Number(document.getElementById('h-' + sec).value) || 0;
+          if (secH <= 0) continue;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, curY, cardWidth, secH);
+          ctx.clip();
+
+          // Background Color
+          ctx.save();
+          ctx.globalAlpha = (Number(document.getElementById('op-' + sec).value) || 100) / 100;
+          ctx.fillStyle = document.getElementById('c-' + sec).value;
+          ctx.fillRect(0, curY, cardWidth, secH);
+          ctx.restore();
+
+          // Background Image
+          const bgImg = document.getElementById('bg-img-' + sec);
+          if (bgImg && bgImg.style.display !== 'none' && bgImg.complete && bgImg.naturalWidth > 0) {
+            ctx.save();
+            ctx.globalAlpha = (Number(document.getElementById('iop-' + sec).value) || 100) / 100;
+            const ir = bgImg.naturalWidth / bgImg.naturalHeight;
+            const sr = cardWidth / secH;
+            let dw = cardWidth, dh = secH, dx = 0, dy = curY;
+            if (ir > sr) { dw = secH * ir; dx = (cardWidth - dw) / 2; }
+            else { dh = cardWidth / ir; dy = curY + (secH - dh) / 2; }
+            ctx.drawImage(bgImg, dx, dy, dw, dh);
+            ctx.restore();
+          }
+
+          if (sec === 'topic') {
+            const tImg = document.getElementById('el-topic-img');
+            if (tImg && tImg.style.display !== 'none' && tImg.complete && tImg.naturalWidth > 0) {
+              const tr = transforms['el-topic-img'];
+              ctx.save();
+              ctx.translate(cardWidth / 2 + tr.x, curY + secH / 2 + tr.y);
+              ctx.scale(tr.s / 100, tr.s / 100);
+              const ir = tImg.naturalWidth / tImg.naturalHeight;
+              const sr = cardWidth / secH;
+              let dw = cardWidth, dh = secH;
+              if (ir > sr) dw = secH * ir; else dh = cardWidth / ir;
+              ctx.drawImage(tImg, -dw / 2, -dh / 2, dw, dh);
+              ctx.restore();
+            }
+
+            const lImg = document.getElementById('el-logo-img');
+            if (lImg && lImg.style.display !== 'none' && lImg.complete && lImg.naturalWidth > 0) {
+              const tr = transforms['el-logo-img'];
+              const lw = 150;
+              const lh = lw * (lImg.naturalHeight / lImg.naturalWidth);
+              ctx.save();
+              ctx.translate(cardWidth - 28 - lw / 2 + tr.x, curY + 28 + lh / 2 + tr.y);
+              ctx.scale(tr.s / 100, tr.s / 100);
+              ctx.drawImage(lImg, -lw / 2, -lh / 2, lw, lh);
+              ctx.restore();
+            }
+          }
+
+          if (sec === 'title') {
+            const hEl = document.getElementById('el-headline');
+            const hTr = transforms['el-headline'];
+            const hSize = Number(document.getElementById('fs-n-headline').value) || 56;
+            const hBold = document.getElementById('b-headline').classList.contains('active') ? '700' : '400';
+            const hItal = document.getElementById('i-headline').classList.contains('active') ? 'italic' : 'normal';
+            ctx.save();
+            ctx.font = `${hItal} ${hBold} ${hSize}px ${selectedFont}`;
+            ctx.fillStyle = document.getElementById('fc-headline').value;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.translate(cardWidth / 2 + hTr.x, curY + secH * 0.54 + hTr.y);
+            ctx.scale(hTr.s / 100, hTr.s / 100);
+            wrapCanvasText(ctx, hEl.innerText, 0, 0, cardWidth - 90, hSize * 1.28);
+            ctx.restore();
+          }
+
+          if (sec === 'social') {
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(0, curY, cardWidth, secH);
+
+            const socItems = [
+              { key: 'soc-left', x: 40, align: 'left' },
+              { key: 'soc-mid', x: cardWidth / 2, align: 'center' },
+              { key: 'soc-right', x: cardWidth - 40, align: 'right' }
+            ];
+
+            socItems.forEach(item => {
+              const el = document.getElementById('el-' + item.key);
+              const tr = transforms['el-' + item.key];
+              const sz = Number(document.getElementById('fs-n-' + item.key).value) || 28;
+              const bd = document.getElementById('b-' + item.key).classList.contains('active') ? '700' : '400';
+              const it = document.getElementById('i-' + item.key).classList.contains('active') ? 'italic' : 'normal';
+              ctx.save();
+              ctx.font = `${it} ${bd} ${sz}px ${selectedFont}`;
+              ctx.fillStyle = document.getElementById('fc-' + item.key).value;
+              ctx.textAlign = item.align;
+              ctx.textBaseline = 'middle';
+              ctx.translate(item.x + tr.x, curY + secH / 2 + tr.y);
+              ctx.scale(tr.s / 100, tr.s / 100);
+              ctx.fillText(el.innerText, 0, 0);
+              ctx.restore();
+            });
+          }
+
+          if (sec === 'banner') {
+            const bImg = document.getElementById('el-banner-img');
+            if (bImg && bImg.style.display !== 'none' && bImg.complete && bImg.naturalWidth > 0) {
+              const tr = transforms['el-banner-img'];
+              ctx.save();
+              ctx.translate(cardWidth / 2 + tr.x, curY + secH / 2 + tr.y);
+              ctx.scale(tr.s / 100, tr.s / 100);
+              ctx.drawImage(bImg, -cardWidth / 2, -secH / 2, cardWidth, secH);
+              ctx.restore();
+            } else {
+              const ph = document.getElementById('banner-placeholder');
+              ctx.save();
+              ctx.font = '700 28px "Hind Siliguri", sans-serif';
+              ctx.fillStyle = '#475569';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(ph.innerText, cardWidth / 2, curY + secH / 2);
+              ctx.restore();
+            }
+          }
+
+          ctx.restore();
+          curY += secH;
+        }
+
+        // DRAW STICKY DATE BADGE LAST SO IT ALWAYS STAYS ON TOP OF ALL SECTIONS
+        const topicH = Number(document.getElementById('h-topic').value) || 0;
+        const dEl = document.getElementById('el-date');
+        const dTr = transforms['el-date'];
+        const dSize = Number(document.getElementById('fs-n-date').value) || 32;
+        const dBold = document.getElementById('b-date').classList.contains('active') ? '700' : '400';
+        const dItal = document.getElementById('i-date').classList.contains('active') ? 'italic' : 'normal';
+        ctx.save();
+        ctx.font = `${dItal} ${dBold} ${dSize}px ${selectedFont}`;
+        const txtW = ctx.measureText(dEl.innerText).width;
+        const pt = Number(document.getElementById('pad-t').value) || 8;
+        const pr = Number(document.getElementById('pad-r').value) || 28;
+        const pb = Number(document.getElementById('pad-b').value) || 8;
+        const pl = Number(document.getElementById('pad-l').value) || 28;
+        const boxW = txtW + pl + pr;
+        const boxH = dSize + pt + pb;
+
+        ctx.translate(cardWidth / 2 + dTr.x, topicH + dTr.y);
+        ctx.scale(dTr.s / 100, dTr.s / 100);
+        ctx.fillStyle = document.getElementById('date-bg-col').value;
+        drawRoundRect(ctx, -boxW / 2, -boxH / 2, boxW, boxH, boxH / 2);
+        ctx.fill();
+
+        ctx.fillStyle = document.getElementById('fc-date').value;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(dEl.innerText, 0, 2);
+        ctx.restore();
+
+        // Trigger Download (APK Gallery & Browser)
+        const fileName = 'NGP_PhotoCard_' + Date.now() + '.png';
+        const dataUrl = outCanvas.toDataURL('image/png', 1.0);
+
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
+          const base64Data = dataUrl.split(',')[1];
+          await window.Capacitor.Plugins.Filesystem.writeFile({
+            path: 'Pictures/' + fileName,
+            data: base64Data,
+            directory: 'EXTERNAL_STORAGE',
+            recursive: true
+          });
+          showToast('✅ ফটোকার্ড সফলভাবে গ্যালারিতে সেভ হয়েছে!');
+        } else {
+          const link = document.createElement('a');
+          link.download = fileName;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('✅ ফটোকার্ড ডাউনলোড সম্পন্ন হয়েছে!');
+        }
+      } catch (err) {
+        alert('Export ত্রুটি: ' + err.message);
+      }
+    }
+
+    // ==========================================
+    // 10. INITIALIZE APP ON LOAD
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const autoDate = getAutoBengaliDate();
+      document.getElementById('inp-date').value = autoDate;
+      document.getElementById('el-date').innerText = autoDate;
+
+      const savedDef = localStorage.getItem('ngp_default_design_v3');
+      if (savedDef) {
+        try {
+          applyState(JSON.parse(savedDef));
+        } catch (e) {}
+      }
+
+      document.getElementById('inp-date').value = autoDate;
+      document.getElementById('el-date').innerText = autoDate;
+
+      syncStickyDatePosition();
+      fitPreviewCard();
+      recordState();
+    });
+  </script>
+</body>
+</html>
