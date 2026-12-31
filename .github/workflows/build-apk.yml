@@ -1,4 +1,4 @@
-name: Build Signed APK & PlayStore AAB
+name: Build NGP PhotoCard Signed APK
 
 on:
   push:
@@ -68,7 +68,8 @@ jobs:
 
           find android/app/src/main/res -name "splash.png" -delete
           mkdir -p android/app/src/main/res/drawable
-          printf '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://android.com">\n    <solid android:color="#000000"/>\n</shape>\n' > android/app/src/main/res/drawable/black_screen.xml
+          NS="http://android.com"
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="%s">\n    <solid android:color="#000000"/>\n</shape>\n' "$NS" > android/app/src/main/res/drawable/black_screen.xml
 
           mkdir -p android/app/src/main/res/values
           cat << 'EOF' > android/app/src/main/res/values/styles.xml
@@ -100,23 +101,20 @@ jobs:
 
           npx cap sync android
 
-      - name: Generate Release Keystore & Build Both AAB and APK
+      - name: Generate Keystore & Build Signed APK
         run: |
           keytool -genkey -v -keystore android/app/ngp-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias ngpkey -storepass ngp123456 -keypass ngp123456 -dname "CN=NGP Studio, OU=App, O=NGP, L=Dhaka, S=Dhaka, C=BD"
 
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease assembleRelease \
+          ./gradlew assembleRelease \
             -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/android/app/ngp-release.jks \
             -Pandroid.injected.signing.store.password=ngp123456 \
             -Pandroid.injected.signing.key.alias=ngpkey \
             -Pandroid.injected.signing.key.password=ngp123456
 
-      - name: Upload Signed AAB, APK & Keystore
+      - name: Upload Signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: NGP-PhotoCard-Release-Files
-          path: |
-            android/app/build/outputs/bundle/release/app-release.aab
-            android/app/build/outputs/apk/release/app-release.apk
-            android/app/ngp-release.jks
+          name: NGP-PhotoCard-Signed-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
