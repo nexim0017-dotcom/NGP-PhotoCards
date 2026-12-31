@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>NGP Studio - PhotoCard Maker</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+SansBengali:wght@400;600;700&family=NotoSerifBengali:wght@400;600;700&family=Tiro+Bangla&family=Galada&family=Mina:wght@400;700&display=swap" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+SansBengali:wght@400;600;700&family=NotoSerifBengali:wght@400;600;700&family=Tiro+Bangla&family=Galada&family=Mina:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy-dark: #002b80;
@@ -16,12 +16,25 @@
       --text-navy: #002266;
     }
 
-    * {
+    *, *::before, *::after, button, a, input, select, label, div, span, h1, h2, h3, p, img {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
-      -webkit-tap-highlight-color: transparent;
+      -webkit-tap-highlight-color: transparent !important;
+      -webkit-focus-ring-color: transparent !important;
+      outline: none !important;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+
+    input[type="text"], input[type="number"] {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      -webkit-touch-callout: default !important;
     }
 
     body {
@@ -166,6 +179,9 @@
       width: 100%;
       overflow: hidden;
       flex-shrink: 0;
+      border-style: solid;
+      border-width: 0px;
+      border-color: #003399;
     }
 
     .sec-bg-color, .sec-bg-img {
@@ -207,7 +223,7 @@
       display: none;
     }
 
-    /* STICKY DATE BADGE PINNED EXACTLY ON THE BORDER BETWEEN SECTION 1 & 2 */
+    /* STICKY DATE BADGE */
     #el-date {
       position: absolute;
       left: 50%;
@@ -251,8 +267,9 @@
     /* Section 3: Social Links */
     #sec-social {
       height: 90px;
-      border-top: 2px solid #cbd5e1;
-      border-bottom: 2px solid #cbd5e1;
+      border-top-width: 2px;
+      border-bottom-width: 2px;
+      border-color: #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -445,11 +462,11 @@
     .date-logo-row {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .date-display-box {
-      flex: 1.3;
+      flex: 1.25;
       background: #ffffff;
       border: 1.5px solid #60a5fa;
       border-radius: 10px;
@@ -460,6 +477,7 @@
       font-size: 11px;
       font-weight: 700;
       color: #003399;
+      min-width: 0;
     }
     .date-display-box input {
       border: none;
@@ -472,7 +490,7 @@
     }
 
     .logo-upload-btn {
-      flex: 0.9;
+      flex: 0.85;
       background: linear-gradient(180deg, #0055dd 0%, #003399 100%);
       color: #ffffff;
       border-radius: 10px;
@@ -482,9 +500,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .btn-eye-toggle {
+      background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
+      border: 1.5px solid #3b82f6;
+      color: #002b80;
+      border-radius: 9px;
+      padding: 6px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0,51,153,0.12);
+    }
+    .btn-eye-toggle.is-hidden {
+      background: linear-gradient(180deg, #fee2e2 0%, #fecaca 100%);
+      border-color: #ef4444;
+      color: #991b1b;
     }
 
     .social-grid-3 {
@@ -502,6 +542,7 @@
       display: flex;
       align-items: center;
       gap: 3px;
+      min-width: 0;
     }
     .social-mini-input input {
       width: 100%;
@@ -511,9 +552,10 @@
       font-size: 10.5px;
       font-weight: 600;
       color: #0f172a;
+      min-width: 0;
     }
 
-    /* COMPACT SECTION RESIZE CARD (CLEAR BUTTON FITS CLEANLY WITHOUT OVERLAP) */
+    /* SECTION RESIZE & BORDER CARDS */
     .format-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -670,6 +712,38 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    /* BORDER SETTINGS 4-SIDE GRID */
+    .border-4-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .b-side-box {
+      background: #f8fafc;
+      border: 1px solid #93c5fd;
+      border-radius: 6px;
+      padding: 3px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #002266;
+    }
+    .b-side-box input {
+      width: 100%;
+      max-width: 42px;
+      padding: 1px;
+      border: 1px solid #60a5fa;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #002b80;
     }
 
     /* FONT CARDS */
@@ -871,7 +945,7 @@
       border-color: #002266;
     }
 
-    /* CROPPER STAGE INSIDE GLOSSY MODAL */
+    /* CROPPER STAGE */
     .crop-stage-wrap {
       background: #0f172a;
       width: 100%;
@@ -1002,7 +1076,7 @@
           <img id="el-logo-img" alt="">
         </div>
 
-        <!-- STICKY DATE BADGE PINNED ON THE BORDER BETWEEN SECTION 1 & 2 -->
+        <!-- STICKY DATE BADGE -->
         <div id="el-date">৩১ ডিসেম্বর ২০২৬</div>
 
         <!-- 2. Title Section -->
@@ -1074,18 +1148,21 @@
 
       <div class="input-row-box">
         <span>✏️</span>
-        <input type="text" id="inp-headline" placeholder="Enter News Headline..." oninput="liveUpdateText('el-headline', this.value)" onchange="recordState()">
+        <input type="text" id="inp-headline" placeholder="Enter News Headline..." oninput="liveUpdateText('el-headline', this.value)" onblur="recordState()">
       </div>
 
       <div class="date-logo-row">
         <div class="date-display-box">
-          <span>📅 Date (Auto):</span>
-          <input type="text" id="inp-date" oninput="liveUpdateText('el-date', this.value)" onchange="recordState()">
+          <span>📅 Date:</span>
+          <input type="text" id="inp-date" oninput="liveUpdateText('el-date', this.value)" onblur="recordState()">
         </div>
         <label class="logo-upload-btn">
-          <span>⬆️ Upload Logo ⌄</span>
+          <span>⬆️ Logo ⌄</span>
           <input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'el-logo-img')">
         </label>
+        <button type="button" class="btn-eye-toggle" id="btn-toggle-logo" onclick="toggleLogoVisibility()" title="Hide/Show Logo">
+          <span>👁️</span><span>Hide</span>
+        </button>
       </div>
 
       <div class="ui-card" style="padding:6px 8px;">
@@ -1095,16 +1172,21 @@
         <div class="social-grid-3">
           <div class="social-mini-input">
             <span>☰</span>
-            <input type="text" id="inp-soc-left" placeholder="Left Side Text..." oninput="liveUpdateText('el-soc-left', this.value)" onchange="recordState()">
+            <input type="text" id="inp-soc-left" placeholder="Left Text..." oninput="liveUpdateText('el-soc-left', this.value)" onblur="recordState()">
           </div>
           <div class="social-mini-input">
             <span>☰</span>
-            <input type="text" id="inp-soc-mid" placeholder="Middle Text..." oninput="liveUpdateText('el-soc-mid', this.value)" onchange="recordState()">
+            <input type="text" id="inp-soc-mid" placeholder="Middle Text..." oninput="liveUpdateText('el-soc-mid', this.value)" onblur="recordState()">
           </div>
           <div class="social-mini-input">
             <span>☰</span>
-            <input type="text" id="inp-soc-right" placeholder="Right Side Text..." oninput="liveUpdateText('el-soc-right', this.value)" onchange="recordState()">
+            <input type="text" id="inp-soc-right" placeholder="Right Text..." oninput="liveUpdateText('el-soc-right', this.value)" onblur="recordState()">
           </div>
+        </div>
+        <div style="display:flex; justify-content:center; margin-top:5px;">
+          <button type="button" class="btn-eye-toggle" id="btn-toggle-mid" onclick="toggleMiddleTextVisibility()" style="width:100%; padding:4px 8px; font-size:11px;">
+            <span>👁️</span><span>Middle Text (বিস্তারিত কমেন্টে): Hide করুন</span>
+          </button>
         </div>
       </div>
 
@@ -1114,7 +1196,7 @@
       </label>
     </div>
 
-    <!-- TAB 2: FORMAT & SECTION RESIZE -->
+    <!-- TAB 2: FORMAT, SECTION RESIZE & SECTION BORDER -->
     <div class="tab-panel" id="panel-1">
       <div class="blue-pill-bar" style="padding:5px; font-size:13px;">
         <span>🖼️ Format Selection ⌄</span>
@@ -1138,17 +1220,17 @@
         <span>⚙️ Section Resize Settings ⌄</span>
       </div>
 
-      <!-- 1. Topic Image Section (Left Icon Removed) -->
+      <!-- 1. Topic Image Section -->
       <div class="sec-resize-card">
         <div class="sec-top-row">
           <div class="sec-mid-cols">
             <div>
               <div class="sec-title-lbl">Topic Image Section</div>
-              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-topic" value="560" oninput="updateSectionHeight('topic', this.value)" onchange="recordState()"></div>
+              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-topic" value="560" oninput="updateSectionHeight('topic', this.value)" onblur="recordState()"></div>
             </div>
             <div>
               <div class="mini-ctrl-line">BG Color: <input type="color" class="color-pill" id="c-topic" value="#e2e8f0" oninput="updateSectionColor('topic', this.value)" onchange="recordState()"></div>
-              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-topic" oninput="updateSectionOpacity('topic', this.value)" onchange="recordState()"> <span id="opv-topic">100%</span></div>
+              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-topic" oninput="updateSectionOpacity('topic', this.value)" onmouseup="recordState()" ontouchend="recordState()"> <span id="opv-topic">100%</span></div>
             </div>
           </div>
           <button class="btn-clear-mini" onclick="clearSection('topic')">Clear</button>
@@ -1157,22 +1239,22 @@
           <span>🖼️ BG Image:</span>
           <label class="btn-sel-img">Select Image<input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'bg-img-topic')"></label>
           <span>Opacity:</span>
-          <input type="range" min="0" max="100" value="100" id="iop-topic" style="max-width:65px;" oninput="updateSecImgOpacity('topic', this.value)" onchange="recordState()">
+          <input type="range" min="0" max="100" value="100" id="iop-topic" style="max-width:65px;" oninput="updateSecImgOpacity('topic', this.value)" onmouseup="recordState()" ontouchend="recordState()">
           <span id="iopv-topic">100%</span>
         </div>
       </div>
 
-      <!-- 2. Title Section (Left Icon Removed) -->
+      <!-- 2. Title Section -->
       <div class="sec-resize-card">
         <div class="sec-top-row">
           <div class="sec-mid-cols">
             <div>
               <div class="sec-title-lbl">Title Section</div>
-              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-title" value="330" oninput="updateSectionHeight('title', this.value)" onchange="recordState()"></div>
+              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-title" value="330" oninput="updateSectionHeight('title', this.value)" onblur="recordState()"></div>
             </div>
             <div>
               <div class="mini-ctrl-line">BG Color: <input type="color" class="color-pill" id="c-title" value="#ffffff" oninput="updateSectionColor('title', this.value)" onchange="recordState()"></div>
-              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-title" oninput="updateSectionOpacity('title', this.value)" onchange="recordState()"> <span id="opv-title">100%</span></div>
+              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-title" oninput="updateSectionOpacity('title', this.value)" onmouseup="recordState()" ontouchend="recordState()"> <span id="opv-title">100%</span></div>
             </div>
           </div>
           <button class="btn-clear-mini" onclick="clearSection('title')">Clear</button>
@@ -1181,22 +1263,22 @@
           <span>🖼️ BG Image:</span>
           <label class="btn-sel-img">Select Image<input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'bg-img-title')"></label>
           <span>Opacity:</span>
-          <input type="range" min="0" max="100" value="100" id="iop-title" style="max-width:65px;" oninput="updateSecImgOpacity('title', this.value)" onchange="recordState()">
+          <input type="range" min="0" max="100" value="100" id="iop-title" style="max-width:65px;" oninput="updateSecImgOpacity('title', this.value)" onmouseup="recordState()" ontouchend="recordState()">
           <span id="iopv-title">100%</span>
         </div>
       </div>
 
-      <!-- 3. Social Link Section (Left Icon Removed) -->
+      <!-- 3. Social Link Section -->
       <div class="sec-resize-card">
         <div class="sec-top-row">
           <div class="sec-mid-cols">
             <div>
               <div class="sec-title-lbl">Social Link Section</div>
-              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-social" value="90" oninput="updateSectionHeight('social', this.value)" onchange="recordState()"></div>
+              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-social" value="90" oninput="updateSectionHeight('social', this.value)" onblur="recordState()"></div>
             </div>
             <div>
               <div class="mini-ctrl-line">BG Color: <input type="color" class="color-pill" id="c-social" value="#f8fafc" oninput="updateSectionColor('social', this.value)" onchange="recordState()"></div>
-              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-social" oninput="updateSectionOpacity('social', this.value)" onchange="recordState()"> <span id="opv-social">100%</span></div>
+              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-social" oninput="updateSectionOpacity('social', this.value)" onmouseup="recordState()" ontouchend="recordState()"> <span id="opv-social">100%</span></div>
             </div>
           </div>
           <button class="btn-clear-mini" onclick="clearSection('social')">Clear</button>
@@ -1205,22 +1287,22 @@
           <span>🖼️ BG Image:</span>
           <label class="btn-sel-img">Select Image<input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'bg-img-social')"></label>
           <span>Opacity:</span>
-          <input type="range" min="0" max="100" value="100" id="iop-social" style="max-width:65px;" oninput="updateSecImgOpacity('social', this.value)" onchange="recordState()">
+          <input type="range" min="0" max="100" value="100" id="iop-social" style="max-width:65px;" oninput="updateSecImgOpacity('social', this.value)" onmouseup="recordState()" ontouchend="recordState()">
           <span id="iopv-social">100%</span>
         </div>
       </div>
 
-      <!-- 4. Advertising Banner Section (Left Icon Removed) -->
+      <!-- 4. Advertising Banner Section -->
       <div class="sec-resize-card">
         <div class="sec-top-row">
           <div class="sec-mid-cols">
             <div>
               <div class="sec-title-lbl">Advertising Banner</div>
-              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-banner" value="100" oninput="updateSectionHeight('banner', this.value)" onchange="recordState()"></div>
+              <div class="mini-ctrl-line">Height(px): <input type="number" class="num-pill" id="h-banner" value="100" oninput="updateSectionHeight('banner', this.value)" onblur="recordState()"></div>
             </div>
             <div>
               <div class="mini-ctrl-line">BG Color: <input type="color" class="color-pill" id="c-banner" value="#e0f2fe" oninput="updateSectionColor('banner', this.value)" onchange="recordState()"></div>
-              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-banner" oninput="updateSectionOpacity('banner', this.value)" onchange="recordState()"> <span id="opv-banner">100%</span></div>
+              <div class="mini-ctrl-line" style="margin-top:2px;">Opacity: <input type="range" min="0" max="100" value="100" id="op-banner" oninput="updateSectionOpacity('banner', this.value)" onmouseup="recordState()" ontouchend="recordState()"> <span id="opv-banner">100%</span></div>
             </div>
           </div>
           <button class="btn-clear-mini" onclick="clearSection('banner')">Clear</button>
@@ -1229,8 +1311,69 @@
           <span>🖼️ BG Image:</span>
           <label class="btn-sel-img">Select Image<input type="file" accept="image/*" hidden onchange="openCropperModal(this, 'bg-img-banner')"></label>
           <span>Opacity:</span>
-          <input type="range" min="0" max="100" value="100" id="iop-banner" style="max-width:65px;" oninput="updateSecImgOpacity('banner', this.value)" onchange="recordState()">
+          <input type="range" min="0" max="100" value="100" id="iop-banner" style="max-width:65px;" oninput="updateSecImgOpacity('banner', this.value)" onmouseup="recordState()" ontouchend="recordState()">
           <span id="iopv-banner">100%</span>
+        </div>
+      </div>
+
+      <!-- NEW: SECTION BORDER SETTINGS -->
+      <div class="blue-pill-bar" style="padding:5px; font-size:13px; margin-top:3px;">
+        <span>🔲 Section Border Settings ⌄</span>
+      </div>
+
+      <!-- Border 1: Topic Image Section -->
+      <div class="sec-resize-card">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span class="sec-title-lbl">1. Topic Image Border (px)</span>
+          <div class="mini-ctrl-line">Color: <input type="color" class="color-pill" id="bc-topic" value="#003399" oninput="updateSectionBorder('topic')" onchange="recordState()"></div>
+        </div>
+        <div class="border-4-grid">
+          <div class="b-side-box"><span>Top</span><input type="number" min="0" max="100" id="bt-topic" value="0" oninput="updateSectionBorder('topic')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Bottom</span><input type="number" min="0" max="100" id="bb-topic" value="0" oninput="updateSectionBorder('topic')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Left</span><input type="number" min="0" max="100" id="bl-topic" value="0" oninput="updateSectionBorder('topic')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Right</span><input type="number" min="0" max="100" id="br-topic" value="0" oninput="updateSectionBorder('topic')" onblur="recordState()"></div>
+        </div>
+      </div>
+
+      <!-- Border 2: Title Section -->
+      <div class="sec-resize-card">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span class="sec-title-lbl">2. Title Section Border (px)</span>
+          <div class="mini-ctrl-line">Color: <input type="color" class="color-pill" id="bc-title" value="#003399" oninput="updateSectionBorder('title')" onchange="recordState()"></div>
+        </div>
+        <div class="border-4-grid">
+          <div class="b-side-box"><span>Top</span><input type="number" min="0" max="100" id="bt-title" value="0" oninput="updateSectionBorder('title')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Bottom</span><input type="number" min="0" max="100" id="bb-title" value="0" oninput="updateSectionBorder('title')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Left</span><input type="number" min="0" max="100" id="bl-title" value="0" oninput="updateSectionBorder('title')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Right</span><input type="number" min="0" max="100" id="br-title" value="0" oninput="updateSectionBorder('title')" onblur="recordState()"></div>
+        </div>
+      </div>
+
+      <!-- Border 3: Social Link Section -->
+      <div class="sec-resize-card">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span class="sec-title-lbl">3. Social Link Border (px)</span>
+          <div class="mini-ctrl-line">Color: <input type="color" class="color-pill" id="bc-social" value="#cbd5e1" oninput="updateSectionBorder('social')" onchange="recordState()"></div>
+        </div>
+        <div class="border-4-grid">
+          <div class="b-side-box"><span>Top</span><input type="number" min="0" max="100" id="bt-social" value="2" oninput="updateSectionBorder('social')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Bottom</span><input type="number" min="0" max="100" id="bb-social" value="2" oninput="updateSectionBorder('social')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Left</span><input type="number" min="0" max="100" id="bl-social" value="0" oninput="updateSectionBorder('social')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Right</span><input type="number" min="0" max="100" id="br-social" value="0" oninput="updateSectionBorder('social')" onblur="recordState()"></div>
+        </div>
+      </div>
+
+      <!-- Border 4: Advertising Banner Section -->
+      <div class="sec-resize-card">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span class="sec-title-lbl">4. Advertising Banner Border (px)</span>
+          <div class="mini-ctrl-line">Color: <input type="color" class="color-pill" id="bc-banner" value="#003399" oninput="updateSectionBorder('banner')" onchange="recordState()"></div>
+        </div>
+        <div class="border-4-grid">
+          <div class="b-side-box"><span>Top</span><input type="number" min="0" max="100" id="bt-banner" value="0" oninput="updateSectionBorder('banner')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Bottom</span><input type="number" min="0" max="100" id="bb-banner" value="0" oninput="updateSectionBorder('banner')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Left</span><input type="number" min="0" max="100" id="bl-banner" value="0" oninput="updateSectionBorder('banner')" onblur="recordState()"></div>
+          <div class="b-side-box"><span>Right</span><input type="number" min="0" max="100" id="br-banner" value="0" oninput="updateSectionBorder('banner')" onblur="recordState()"></div>
         </div>
       </div>
     </div>
@@ -1248,8 +1391,8 @@
           <div class="sec-title-lbl">Title Section Font:</div>
           <div class="slider-line">
             <span>Text Size:</span>
-            <input type="range" min="1" max="120" value="56" id="fs-r-headline" oninput="syncFontSize('headline', this.value)">
-            <input type="number" class="num-pill" min="1" max="120" value="56" id="fs-n-headline" oninput="syncFontSize('headline', this.value)" onchange="recordState()">
+            <input type="range" min="1" max="120" value="56" id="fs-r-headline" oninput="syncFontSize('headline', this.value)" onmouseup="recordState()" ontouchend="recordState()">
+            <input type="number" class="num-pill" min="1" max="120" value="56" id="fs-n-headline" oninput="syncFontSize('headline', this.value)" onblur="recordState()">
             <span>PX</span>
           </div>
           <div class="slider-line">
@@ -1271,8 +1414,8 @@
           <div class="sec-title-lbl">Social Link Left Section Font:</div>
           <div class="slider-line">
             <span>Text Size:</span>
-            <input type="range" min="1" max="100" value="28" id="fs-r-soc-left" oninput="syncFontSize('soc-left', this.value)">
-            <input type="number" class="num-pill" min="1" max="100" value="28" id="fs-n-soc-left" oninput="syncFontSize('soc-left', this.value)" onchange="recordState()">
+            <input type="range" min="1" max="100" value="28" id="fs-r-soc-left" oninput="syncFontSize('soc-left', this.value)" onmouseup="recordState()" ontouchend="recordState()">
+            <input type="number" class="num-pill" min="1" max="100" value="28" id="fs-n-soc-left" oninput="syncFontSize('soc-left', this.value)" onblur="recordState()">
             <span>PX</span>
           </div>
           <div class="slider-line">
@@ -1294,8 +1437,8 @@
           <div class="sec-title-lbl">Social Link Middle Section Font:</div>
           <div class="slider-line">
             <span>Text Size:</span>
-            <input type="range" min="1" max="100" value="28" id="fs-r-soc-mid" oninput="syncFontSize('soc-mid', this.value)">
-            <input type="number" class="num-pill" min="1" max="100" value="28" id="fs-n-soc-mid" oninput="syncFontSize('soc-mid', this.value)" onchange="recordState()">
+            <input type="range" min="1" max="100" value="28" id="fs-r-soc-mid" oninput="syncFontSize('soc-mid', this.value)" onmouseup="recordState()" ontouchend="recordState()">
+            <input type="number" class="num-pill" min="1" max="100" value="28" id="fs-n-soc-mid" oninput="syncFontSize('soc-mid', this.value)" onblur="recordState()">
             <span>PX</span>
           </div>
           <div class="slider-line">
@@ -1317,8 +1460,8 @@
           <div class="sec-title-lbl">Social Link Right Section Font:</div>
           <div class="slider-line">
             <span>Text Size:</span>
-            <input type="range" min="1" max="100" value="28" id="fs-r-soc-right" oninput="syncFontSize('soc-right', this.value)">
-            <input type="number" class="num-pill" min="1" max="100" value="28" id="fs-n-soc-right" oninput="syncFontSize('soc-right', this.value)" onchange="recordState()">
+            <input type="range" min="1" max="100" value="28" id="fs-r-soc-right" oninput="syncFontSize('soc-right', this.value)" onmouseup="recordState()" ontouchend="recordState()">
+            <input type="number" class="num-pill" min="1" max="100" value="28" id="fs-n-soc-right" oninput="syncFontSize('soc-right', this.value)" onblur="recordState()">
             <span>PX</span>
           </div>
           <div class="slider-line">
@@ -1341,8 +1484,8 @@
             <div class="sec-title-lbl">Date Section Font:</div>
             <div class="slider-line">
               <span>Text Size:</span>
-              <input type="range" min="1" max="100" value="32" id="fs-r-date" oninput="syncFontSize('date', this.value)">
-              <input type="number" class="num-pill" min="1" max="100" value="32" id="fs-n-date" oninput="syncFontSize('date', this.value)" onchange="recordState()">
+              <input type="range" min="1" max="100" value="32" id="fs-r-date" oninput="syncFontSize('date', this.value)" onmouseup="recordState()" ontouchend="recordState()">
+              <input type="number" class="num-pill" min="1" max="100" value="32" id="fs-n-date" oninput="syncFontSize('date', this.value)" onblur="recordState()">
               <span>PX</span>
             </div>
             <div class="slider-line">
@@ -1360,10 +1503,10 @@
         <div style="border-top:1px dashed #cbd5e1; padding-top:5px; margin-top:3px;">
           <div class="sec-title-lbl">Date Text Padding & Background Color:</div>
           <div class="padding-grid">
-            <div class="pad-item">Top: <input type="number" id="pad-t" value="8" oninput="updateDatePadding()" onchange="recordState()">PX</div>
-            <div class="pad-item">Right: <input type="number" id="pad-r" value="28" oninput="updateDatePadding()" onchange="recordState()">PX</div>
-            <div class="pad-item">Bottom: <input type="number" id="pad-b" value="8" oninput="updateDatePadding()" onchange="recordState()">PX</div>
-            <div class="pad-item">Left: <input type="number" id="pad-l" value="28" oninput="updateDatePadding()" onchange="recordState()">PX</div>
+            <div class="pad-item">Top: <input type="number" id="pad-t" value="8" oninput="updateDatePadding()" onblur="recordState()">PX</div>
+            <div class="pad-item">Right: <input type="number" id="pad-r" value="28" oninput="updateDatePadding()" onblur="recordState()">PX</div>
+            <div class="pad-item">Bottom: <input type="number" id="pad-b" value="8" oninput="updateDatePadding()" onblur="recordState()">PX</div>
+            <div class="pad-item">Left: <input type="number" id="pad-l" value="28" oninput="updateDatePadding()" onblur="recordState()">PX</div>
           </div>
           <div class="slider-line" style="margin-top:5px;">
             <span>Text Background Color:</span>
@@ -1382,24 +1525,24 @@
       <div class="move-card">
         <div class="move-icon">↔️</div>
         <div class="move-label">Move X:</div>
-        <input type="range" min="-500" max="500" value="0" id="mv-r-x" oninput="updateTransform('x', this.value)">
-        <input type="number" class="move-val-box" value="0" id="mv-n-x" oninput="updateTransform('x', this.value)" onchange="recordState()">
+        <input type="range" min="-500" max="500" value="0" id="mv-r-x" oninput="updateTransform('x', this.value)" onmouseup="recordState()" ontouchend="recordState()">
+        <input type="number" class="move-val-box" value="0" id="mv-n-x" oninput="updateTransform('x', this.value)" onblur="recordState()">
         <span style="font-weight:700;">px</span>
       </div>
 
       <div class="move-card">
         <div class="move-icon">↕️</div>
         <div class="move-label">Move Y:</div>
-        <input type="range" min="-500" max="500" value="0" id="mv-r-y" oninput="updateTransform('y', this.value)">
-        <input type="number" class="move-val-box" value="0" id="mv-n-y" oninput="updateTransform('y', this.value)" onchange="recordState()">
+        <input type="range" min="-500" max="500" value="0" id="mv-r-y" oninput="updateTransform('y', this.value)" onmouseup="recordState()" ontouchend="recordState()">
+        <input type="number" class="move-val-box" value="0" id="mv-n-y" oninput="updateTransform('y', this.value)" onblur="recordState()">
         <span style="font-weight:700;">px</span>
       </div>
 
       <div class="move-card">
         <div class="move-icon">⤢</div>
         <div class="move-label">Scale:</div>
-        <input type="range" min="10" max="300" value="100" id="mv-r-s" oninput="updateTransform('s', this.value)">
-        <input type="number" class="move-val-box" value="100" id="mv-n-s" oninput="updateTransform('s', this.value)" onchange="recordState()">
+        <input type="range" min="10" max="300" value="100" id="mv-r-s" oninput="updateTransform('s', this.value)" onmouseup="recordState()" ontouchend="recordState()">
+        <input type="number" class="move-val-box" value="100" id="mv-n-s" oninput="updateTransform('s', this.value)" onblur="recordState()">
         <span style="font-weight:700;">%</span>
       </div>
     </div>
@@ -1445,6 +1588,20 @@
   <div id="toast"></div>
   <script>
     // ==========================================
+    // 0. BLOCK LONG-PRESS TEXT SELECTION & COPY MENU
+    // ==========================================
+    document.addEventListener('selectstart', function(e) {
+      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+      }
+    });
+
+    // ==========================================
     // 1. AUTOMATIC BENGALI DATE GENERATOR
     // ==========================================
     function getAutoBengaliDate() {
@@ -1461,12 +1618,15 @@
     }
 
     // ==========================================
-    // 2. STATE, TRANSFORMS & STICKY DATE LOGIC
+    // 2. STATE, VISIBILITY TOGGLES & STICKY DATE
     // ==========================================
     let cardWidth = 1080;
     let cardHeight = 1080;
     let selectedFont = "'Hind Siliguri', sans-serif";
     let selectedTopicTarget = "el-topic-img";
+
+    let isLogoHidden = false;
+    let isMidTextHidden = false;
 
     const fontOptions = [
       { label: "Hind Siliguri (ডিফল্ট)", val: "'Hind Siliguri', sans-serif" },
@@ -1502,13 +1662,48 @@
     let transforms = JSON.parse(JSON.stringify(defaultTransforms));
     let historyStack = [];
     let historyIndex = -1;
+    let isRestoringHistory = false;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.innerText = msg;
       t.style.display = 'block';
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function toggleLogoVisibility() {
+      isLogoHidden = !isLogoHidden;
+      applyVisibilityUI();
+      recordState();
+      showToast(isLogoHidden ? '🙈 লোগো হাইড করা হয়েছে' : '👁️ লোগো পুনরায় দেখানো হচ্ছে');
+    }
+
+    function toggleMiddleTextVisibility() {
+      isMidTextHidden = !isMidTextHidden;
+      applyVisibilityUI();
+      recordState();
+      showToast(isMidTextHidden ? '🙈 Middle Text হাইড করা হয়েছে' : '👁️ Middle Text পুনরায় দেখানো হচ্ছে');
+    }
+
+    function applyVisibilityUI() {
+      const logoEl = document.getElementById('el-logo-img');
+      const logoBtn = document.getElementById('btn-toggle-logo');
+      if (logoEl.src && logoEl.src.startsWith('data:')) {
+        logoEl.style.display = isLogoHidden ? 'none' : 'block';
+      } else {
+        logoEl.style.display = 'none';
+      }
+      logoBtn.classList.toggle('is-hidden', isLogoHidden);
+      logoBtn.innerHTML = isLogoHidden ? '<span>🙈</span><span>Show</span>' : '<span>👁️</span><span>Hide</span>';
+
+      const midEl = document.getElementById('el-soc-mid');
+      const midBtn = document.getElementById('btn-toggle-mid');
+      midEl.style.visibility = isMidTextHidden ? 'hidden' : 'visible';
+      midBtn.classList.toggle('is-hidden', isMidTextHidden);
+      midBtn.innerHTML = isMidTextHidden
+        ? '<span>🙈</span><span>Middle Text হাইড আছে (Show করুন)</span>'
+        : '<span>👁️</span><span>Middle Text (বিস্তারিত কমেন্টে): Hide করুন</span>';
     }
 
     function syncStickyDatePosition() {
@@ -1784,6 +1979,10 @@
       targetEl.src = out.toDataURL('image/png');
       targetEl.style.display = 'block';
 
+      if (cropTargetId === 'el-logo-img') {
+        isLogoHidden = false;
+        applyVisibilityUI();
+      }
       if (cropTargetId === 'el-banner-img') {
         document.getElementById('banner-placeholder').style.display = 'none';
       }
@@ -1794,10 +1993,13 @@
     }
 
     // ==========================================
-    // 6. TEXT & SECTION RESIZE HANDLERS
+    // 6. TEXT, SECTION RESIZE & SECTION BORDER HANDLERS
     // ==========================================
+    let textDebounce;
     function liveUpdateText(elId, val) {
       document.getElementById(elId).innerText = val;
+      clearTimeout(textDebounce);
+      textDebounce = setTimeout(() => { recordState(); }, 600);
     }
 
     function setFormat(w, h, btn) {
@@ -1861,6 +2063,21 @@
     function updateSecImgOpacity(sec, val) {
       document.getElementById('bg-img-' + sec).style.opacity = val / 100;
       document.getElementById('iopv-' + sec).innerText = val + '%';
+    }
+
+    function updateSectionBorder(sec) {
+      const el = document.getElementById('sec-' + sec);
+      const t = Math.max(0, Number(document.getElementById('bt-' + sec).value) || 0);
+      const b = Math.max(0, Number(document.getElementById('bb-' + sec).value) || 0);
+      const l = Math.max(0, Number(document.getElementById('bl-' + sec).value) || 0);
+      const r = Math.max(0, Number(document.getElementById('br-' + sec).value) || 0);
+      const col = document.getElementById('bc-' + sec).value;
+
+      el.style.borderTopWidth = t + 'px';
+      el.style.borderBottomWidth = b + 'px';
+      el.style.borderLeftWidth = l + 'px';
+      el.style.borderRightWidth = r + 'px';
+      el.style.borderColor = col;
     }
 
     function clearSection(sec) {
@@ -1946,17 +2163,22 @@
     }
 
     // ==========================================
-    // 8. HISTORY (UNDO/REDO) & DEFAULT DESIGN
+    // 8. PRECISION HISTORY ENGINE (UNDO / REDO)
     // ==========================================
     function captureState() {
       return {
         cardWidth,
         cardHeight,
         selectedFont,
+        isLogoHidden,
+        isMidTextHidden,
         headline: document.getElementById('inp-headline').value,
+        dateText: document.getElementById('inp-date').value,
         socLeft: document.getElementById('inp-soc-left').value,
         socMid: document.getElementById('inp-soc-mid').value,
         socRight: document.getElementById('inp-soc-right').value,
+        topicSrc: document.getElementById('el-topic-img').src,
+        topicDisp: document.getElementById('el-topic-img').style.display,
         logoSrc: document.getElementById('el-logo-img').src,
         logoDisp: document.getElementById('el-logo-img').style.display,
         bannerSrc: document.getElementById('el-banner-img').src,
@@ -1975,7 +2197,12 @@
             op: document.getElementById('op-' + s).value,
             img: document.getElementById('bg-img-' + s).src,
             imgDisp: document.getElementById('bg-img-' + s).style.display,
-            iop: document.getElementById('iop-' + s).value
+            iop: document.getElementById('iop-' + s).value,
+            bt: document.getElementById('bt-' + s).value,
+            bb: document.getElementById('bb-' + s).value,
+            bl: document.getElementById('bl-' + s).value,
+            br: document.getElementById('br-' + s).value,
+            bc: document.getElementById('bc-' + s).value
           };
           return acc;
         }, {}),
@@ -1995,36 +2222,56 @@
 
     function applyState(st) {
       if (!st) return;
+      isRestoringHistory = true;
       cardWidth = st.cardWidth || 1080;
       cardHeight = st.cardHeight || 1080;
+      isLogoHidden = !!st.isLogoHidden;
+      isMidTextHidden = !!st.isMidTextHidden;
 
       if (st.headline !== undefined) {
         document.getElementById('inp-headline').value = st.headline;
-        liveUpdateText('el-headline', st.headline || 'আজকের প্রধান সংবাদ শিরোনাম এখানে সুন্দরভাবে প্রদর্শিত হবে');
+        document.getElementById('el-headline').innerText = st.headline || 'আজকের প্রধান সংবাদ শিরোনাম এখানে সুন্দরভাবে প্রদর্শিত হবে';
+      }
+      if (st.dateText !== undefined) {
+        document.getElementById('inp-date').value = st.dateText;
+        document.getElementById('el-date').innerText = st.dateText;
       }
       if (st.socLeft !== undefined) {
         document.getElementById('inp-soc-left').value = st.socLeft;
-        liveUpdateText('el-soc-left', st.socLeft || '🌐 ngpnews.com');
+        document.getElementById('el-soc-left').innerText = st.socLeft || '🌐 ngpnews.com';
       }
       if (st.socMid !== undefined) {
         document.getElementById('inp-soc-mid').value = st.socMid;
-        liveUpdateText('el-soc-mid', st.socMid || 'বিস্তারিত কমেন্টে');
+        document.getElementById('el-soc-mid').innerText = st.socMid || 'বিস্তারিত কমেন্টে';
       }
       if (st.socRight !== undefined) {
         document.getElementById('inp-soc-right').value = st.socRight;
-        liveUpdateText('el-soc-right', st.socRight || '📘 /ngpnews');
+        document.getElementById('el-soc-right').innerText = st.socRight || '📘 /ngpnews';
       }
 
-      if (st.logoSrc && st.logoDisp === 'block') {
-        const l = document.getElementById('el-logo-img');
-        l.src = st.logoSrc;
-        l.style.display = 'block';
+      const tEl = document.getElementById('el-topic-img');
+      if (st.topicSrc && st.topicDisp === 'block') {
+        tEl.src = st.topicSrc;
+        tEl.style.display = 'block';
+      } else {
+        tEl.style.display = 'none';
       }
+
+      const lEl = document.getElementById('el-logo-img');
+      if (st.logoSrc && st.logoSrc.startsWith('data:')) {
+        lEl.src = st.logoSrc;
+      } else {
+        lEl.removeAttribute('src');
+      }
+
+      const bEl = document.getElementById('el-banner-img');
       if (st.bannerSrc && st.bannerDisp === 'block') {
-        const b = document.getElementById('el-banner-img');
-        b.src = st.bannerSrc;
-        b.style.display = 'block';
+        bEl.src = st.bannerSrc;
+        bEl.style.display = 'block';
         document.getElementById('banner-placeholder').style.display = 'none';
+      } else {
+        bEl.style.display = 'none';
+        document.getElementById('banner-placeholder').style.display = 'block';
       }
 
       if (st.selectedFont) {
@@ -2065,6 +2312,15 @@
           }
           document.getElementById('iop-' + s).value = d.iop;
           updateSecImgOpacity(s, d.iop);
+
+          if (d.bt !== undefined) {
+            document.getElementById('bt-' + s).value = d.bt;
+            document.getElementById('bb-' + s).value = d.bb;
+            document.getElementById('bl-' + s).value = d.bl;
+            document.getElementById('br-' + s).value = d.br;
+            document.getElementById('bc-' + s).value = d.bc;
+            updateSectionBorder(s);
+          }
         });
       }
 
@@ -2091,15 +2347,22 @@
         loadTargetTransform();
       }
 
+      applyVisibilityUI();
       syncStickyDatePosition();
       fitPreviewCard();
+      isRestoringHistory = false;
     }
 
     function recordState() {
+      if (isRestoringHistory) return;
       const snap = captureState();
+      const snapStr = JSON.stringify(snap);
+      if (historyIndex >= 0 && JSON.stringify(historyStack[historyIndex]) === snapStr) {
+        return;
+      }
       historyStack = historyStack.slice(0, historyIndex + 1);
       historyStack.push(snap);
-      if (historyStack.length > 30) historyStack.shift();
+      if (historyStack.length > 40) historyStack.shift();
       historyIndex = historyStack.length - 1;
     }
 
@@ -2107,7 +2370,7 @@
       if (historyIndex > 0) {
         historyIndex--;
         applyState(historyStack[historyIndex]);
-        showToast('↩ Undo সম্পন্ন');
+        showToast(`↩ Undo (${historyIndex}/${historyStack.length - 1})`);
       } else {
         showToast('আর পেছনে যাওয়ার ধাপ নেই');
       }
@@ -2117,7 +2380,7 @@
       if (historyIndex < historyStack.length - 1) {
         historyIndex++;
         applyState(historyStack[historyIndex]);
-        showToast('↪ Redo সম্পন্ন');
+        showToast(`↪ Redo (${historyIndex}/${historyStack.length - 1})`);
       } else {
         showToast('আর সামনে যাওয়ার ধাপ নেই');
       }
@@ -2126,20 +2389,22 @@
     function saveAsDefaultDesign() {
       try {
         const snap = captureState();
-        localStorage.setItem('ngp_default_design_v3', JSON.stringify(snap));
+        snap.topicSrc = '';
+        snap.topicDisp = 'none';
+        localStorage.setItem('ngp_default_design_v5', JSON.stringify(snap));
         showToast('⭐ বর্তমান ডিজাইনটি ডিফল্ট হিসেবে সেভ হয়েছে!');
       } catch (e) {
-        showToast('⚠️ ছবি বড় হওয়ায় সেভ হতে সমস্যা হয়েছে');
+        showToast('⚠️ লোগো/ব্যানার ছবি অতিরিক্ত বড় হওয়ায় সেভ হতে সমস্যা হয়েছে');
       }
     }
 
     function resetToDefault() {
-      localStorage.removeItem('ngp_default_design_v3');
+      localStorage.removeItem('ngp_default_design_v5');
       location.reload();
     }
 
     // ==========================================
-    // 9. HIGH-RES EXPORT (DATE BADGE ALWAYS ON TOP)
+    // 9. HIGH-RES EXPORT (INCLUDES CUSTOM SECTION BORDERS)
     // ==========================================
     function drawRoundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
@@ -2235,7 +2500,7 @@
             }
 
             const lImg = document.getElementById('el-logo-img');
-            if (lImg && lImg.style.display !== 'none' && lImg.complete && lImg.naturalWidth > 0) {
+            if (!isLogoHidden && lImg && lImg.style.display !== 'none' && lImg.complete && lImg.naturalWidth > 0) {
               const tr = transforms['el-logo-img'];
               const lw = 150;
               const lh = lw * (lImg.naturalHeight / lImg.naturalWidth);
@@ -2265,17 +2530,14 @@
           }
 
           if (sec === 'social') {
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(0, curY, cardWidth, secH);
-
             const socItems = [
-              { key: 'soc-left', x: 40, align: 'left' },
-              { key: 'soc-mid', x: cardWidth / 2, align: 'center' },
-              { key: 'soc-right', x: cardWidth - 40, align: 'right' }
+              { key: 'soc-left', x: 40, align: 'left', hidden: false },
+              { key: 'soc-mid', x: cardWidth / 2, align: 'center', hidden: isMidTextHidden },
+              { key: 'soc-right', x: cardWidth - 40, align: 'right', hidden: false }
             ];
 
             socItems.forEach(item => {
+              if (item.hidden) return;
               const el = document.getElementById('el-' + item.key);
               const tr = transforms['el-' + item.key];
               const sz = Number(document.getElementById('fs-n-' + item.key).value) || 28;
@@ -2314,11 +2576,24 @@
             }
           }
 
+          // DRAW 4-SIDE SECTION BORDERS (TOP, BOTTOM, LEFT, RIGHT)
+          const bt = Math.max(0, Number(document.getElementById('bt-' + sec).value) || 0);
+          const bb = Math.max(0, Number(document.getElementById('bb-' + sec).value) || 0);
+          const bl = Math.max(0, Number(document.getElementById('bl-' + sec).value) || 0);
+          const br = Math.max(0, Number(document.getElementById('br-' + sec).value) || 0);
+          const bCol = document.getElementById('bc-' + sec).value;
+
+          ctx.fillStyle = bCol;
+          if (bt > 0) ctx.fillRect(0, curY, cardWidth, bt);
+          if (bb > 0) ctx.fillRect(0, curY + secH - bb, cardWidth, bb);
+          if (bl > 0) ctx.fillRect(0, curY, bl, secH);
+          if (br > 0) ctx.fillRect(cardWidth - br, curY, br, secH);
+
           ctx.restore();
           curY += secH;
         }
 
-        // DRAW STICKY DATE BADGE LAST SO IT ALWAYS STAYS ON TOP OF ALL SECTIONS
+        // DRAW STICKY DATE BADGE ALWAYS ON TOP
         const topicH = Number(document.getElementById('h-topic').value) || 0;
         const dEl = document.getElementById('el-date');
         const dTr = transforms['el-date'];
@@ -2347,7 +2622,7 @@
         ctx.fillText(dEl.innerText, 0, 2);
         ctx.restore();
 
-        // Trigger Download (APK Gallery & Browser)
+        // Trigger Download
         const fileName = 'NGP_PhotoCard_' + Date.now() + '.png';
         const dataUrl = outCanvas.toDataURL('image/png', 1.0);
 
@@ -2382,7 +2657,7 @@
       document.getElementById('inp-date').value = autoDate;
       document.getElementById('el-date').innerText = autoDate;
 
-      const savedDef = localStorage.getItem('ngp_default_design_v3');
+      const savedDef = localStorage.getItem('ngp_default_design_v5');
       if (savedDef) {
         try {
           applyState(JSON.parse(savedDef));
@@ -2392,6 +2667,8 @@
       document.getElementById('inp-date').value = autoDate;
       document.getElementById('el-date').innerText = autoDate;
 
+      ['topic', 'title', 'social', 'banner'].forEach(updateSectionBorder);
+      applyVisibilityUI();
       syncStickyDatePosition();
       fitPreviewCard();
       recordState();
